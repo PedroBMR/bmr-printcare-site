@@ -9,7 +9,7 @@ interface Props {
   compact?: boolean;
 }
 
-const { screenshot, badge = 'Closed Beta preview', eager = false, compact = false } = Astro.props;
+const { screenshot, badge = 'Beta preview', eager = false, compact = false } = Astro.props;
 const fileName = screenshot.src.split('/').pop() ?? screenshot.id;
 ---
 
@@ -24,7 +24,7 @@ const fileName = screenshot.src.split('/').pop() ?? screenshot.id;
     />
     <div class="app-screenshot-card__fallback" aria-hidden="true">
       <span>{badge}</span>
-      <strong>Closed Beta screenshot slot</strong>
+      <strong>Beta screenshot slot</strong>
       <p>Add <code>{fileName}</code> to the screenshot assets folder.</p>
     </div>
   </div>

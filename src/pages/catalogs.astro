@@ -11,22 +11,22 @@ const scopeItems = [
 ];
 
 const boundaries = [
-  { title: 'Not available yet', status: 'Current status', description: 'No verified catalog is publicly available, paid, bundled, or downloadable today.' },
-  { title: 'Not manufacturer validated', status: 'Independence', description: 'Verified means reviewed and maintained by BMR for internal content quality and organization; it does not mean approved or supported by manufacturers.' },
+  { title: 'Not available yet', status: 'Current status', description: 'No Curated Catalog is publicly available, paid, bundled, or downloadable today.' },
+  { title: 'Not manufacturer validated', status: 'Independence', description: 'Curated means reviewed and maintained by BMR for internal content quality and organization; it does not mean approved or supported by manufacturers.' },
   { title: 'Selected models only', status: 'Compatibility caution', description: 'Future compatibility should use narrow language such as compatible with selected Bambu Lab printer models only after coverage is defined.' },
 ];
 ---
 
 <BaseLayout
   title="Catalog Planning | NozzleNote by BMR"
-  description="Catalog planning for NozzleNote by BMR. BMR Verified Catalogs are planned optional content packs and are not available and are not manufacturer validated."
+  description="Catalog planning for NozzleNote by BMR. BMR Curated Catalogs are planned optional content packs and are not available and are not manufacturer validated."
 >
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="catalogs-title">
       <p class="section-eyebrow">Catalog planning</p>
-      <h1 id="catalogs-title">Verified catalogs are planned optional content, not live resources.</h1>
+      <h1 id="catalogs-title">Curated Catalogs are planned optional content, not live resources.</h1>
       <p>
-        NozzleNote by BMR may later offer BMR Verified Catalogs to help users start organized maintenance records. Catalogs are not public, paid, bundled, downloadable, or manufacturer supported today.
+        NozzleNote by BMR may later offer BMR Curated Catalogs to help users start organized maintenance records. In-app, catalogs are grouped by manufacturer and printer series (starting with Bambu Lab), but purchasing and public availability are not live today.
       </p>
       <div class="hero-actions" aria-label="Catalog links">
         <a class="primary-link" href={withBase('/roadmap/')}>View roadmap</a>
@@ -37,16 +37,16 @@ const boundaries = [
 
     <StatusNote title="Planned first concept" tone="accent">
       <p>
-        BMR Verified Catalog — Compatible with selected Bambu Lab printer models is a future concept only. Model coverage, content scope, pricing, licensing, support, and update expectations are not final.
+        BMR Curated Catalog — Compatible with selected Bambu Lab printer models is a future concept only. Model coverage, content scope, pricing, licensing, support, and update expectations are not final.
       </p>
     </StatusNote>
 
     <section class="feature-section" aria-labelledby="verified-meaning-title">
       <div class="section-heading">
-        <p class="section-eyebrow">Verified definition</p>
-        <h2 id="verified-meaning-title">Verified means BMR content review, not manufacturer validation.</h2>
+        <p class="section-eyebrow">Curated definition</p>
+        <h2 id="verified-meaning-title">Curated means BMR content review, not manufacturer validation.</h2>
         <p>
-          “Verified” means reviewed and maintained by BMR for internal content quality and organization. It does not mean verified, approved, certified, reviewed, endorsed, or supported by any 3D printer manufacturer.
+          “Curated” means reviewed and maintained by BMR for internal content quality and organization. It does not mean verified, approved, certified, reviewed, endorsed, or supported by any 3D printer manufacturer.
         </p>
       </div>
       <FeatureGrid items={scopeItems} ariaLabel="Planned catalog scope" />

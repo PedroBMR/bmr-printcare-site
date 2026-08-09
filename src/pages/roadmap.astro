@@ -7,21 +7,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 
 const visitorPath = [
-  { title: 'Current', status: 'Internal Windows QA', description: 'The app is being tested internally on Windows before any public installer is offered.' },
-  { title: 'Next', status: 'Closed Beta — planned, invite-only', description: 'Closed Beta will be limited and invite-only. Joining the Early Interest List does not promise access.' },
-  { title: 'Later', status: 'Open Beta — future public testing stage, not scheduled yet', description: 'Open Beta is planned for a later stage and is not scheduled yet.' },
-  { title: 'Future', status: 'Stable 1.0 — future stable release, not scheduled yet', description: 'Stable 1.0 timing is not promised and depends on readiness, testing, documentation, and support planning.' },
+  { title: 'Done', status: 'Internal Windows QA — completed', description: 'Internal Windows testing validated core printer profile, maintenance, parts, and backup workflows before wider testing began.' },
+  { title: 'Done', status: 'Closed Beta — completed, invite-only', description: 'Closed Beta ran as a limited, invite-only stage and has concluded.' },
+  { title: 'Current', status: 'Open Beta — in progress', description: 'NozzleNote is now in Open Beta. A signed Windows installer with working auto-update exists; installer validation is still being finished before the download path is opened more widely. Joining the Early Interest List does not promise immediate access.' },
+  { title: 'Future', status: 'Stable 1.0 — not scheduled yet', description: 'Stable 1.0 timing is not promised and depends on Open Beta feedback, testing, documentation, and support planning.' },
 ];
 const currentItems = [
-  { title: 'Public website foundation', status: 'Completed', description: 'Root-domain deployment, Premium Violet Tech direction, Closed Beta preview labeling, conditional GA4, and page structure are in place.' },
-  { title: 'Content alignment', status: 'In progress', description: 'Public copy is being aligned to cautious product, commercial, documentation, and preliminary legal language.' },
-  { title: 'Release preparation', status: 'In development', description: 'The app, screenshots, installers, support workflow, and reviewed legal/commercial terms are not public yet.' },
+  { title: 'Public website foundation', status: 'Completed', description: 'Root-domain deployment, Premium Violet Tech direction, beta preview labeling, conditional GA4, and page structure are in place.' },
+  { title: 'Content alignment', status: 'In progress', description: 'Public copy is being updated from Closed Beta language to reflect that Open Beta is now underway.' },
+  { title: 'Release preparation', status: 'In progress', description: 'A signed Windows installer with auto-update exists for Open Beta. Manual installer validation, updated screenshots, support workflow, and reviewed legal/commercial terms are still being finished before wider public distribution.' },
 ];
 const releasePath = [
-  { title: 'Finish app behavior', status: 'Planned', description: 'Validate printer profiles, maintenance history, preventive maintenance, parts records, local data behavior, and backup direction.' },
-  { title: 'Prepare public assets', status: 'Planned', description: 'Add real screenshots, release notes, installer information, checksums if needed, and platform requirements only when available.' },
-  { title: 'Review legal and support pages', status: 'Required', description: 'Commercial terms, privacy details, support expectations, refunds, and license terms need qualified review before paid features.' },
-  { title: 'Publish download path', status: 'Future', description: 'A public download path will appear only after files exist and release preparation is complete.' },
+  { title: 'Finish app behavior', status: 'Largely complete', description: 'Printer profiles, maintenance history, preventive maintenance, parts records, fleet view, cost/forecast insights, local data behavior, backup/restore, and CSV/PDF export are implemented and were validated during Closed Beta.' },
+  { title: 'Prepare public assets', status: 'In progress', description: 'Updated screenshots, release notes, installer information, and platform requirements are being prepared to match the current Open Beta build.' },
+  { title: 'Review legal and support pages', status: 'Required', description: 'Commercial terms, privacy details, support expectations, refunds, and license terms need qualified review before paid features such as Curated Catalogs go live.' },
+  { title: 'Widen the download path', status: 'In progress', description: 'The Open Beta installer exists and is validated internally; a public-facing download path is being finalized before broader announcement.' },
 ];
 const futureCards = [
   { title: 'Maintenance Budget & Parts Planner', status: 'Future expansion', description: 'May later help users estimate recurring parts and consumables needs without promising full accounting or procurement automation.' },
@@ -29,19 +29,19 @@ const futureCards = [
   { title: 'Print Quality Benchmark', status: 'Roadmap-only', description: 'May later provide structured benchmark notes, not automatic quality scoring or guaranteed issue detection.' },
   { title: 'Optional read-only printer connectors', status: 'Future evaluation', description: 'May later explore limited read-only integrations. No direct printer integration, remote control, or cloud sync is live.' },
   { title: 'Account, license, sync and mobile', status: 'Future planning', description: 'These areas remain planning-only and would require reviewed privacy, security, commercial, and support language before launch.' },
-  { title: 'Future commercial path', status: 'Preliminary', description: 'Core, Pro, verified catalogs, and bundles are pricing direction only. No active paid plan or catalog exists.' },
+  { title: 'Future commercial path', status: 'Preliminary', description: 'Core, Pro, Curated Catalogs, and bundles are pricing direction only. No active paid plan or catalog exists.' },
 ];
 ---
-<BaseLayout title="Roadmap | NozzleNote by BMR" description="NozzleNote by BMR is in internal Windows QA, preparing for invite-only Closed Beta, and planning future Open Beta and Stable 1.0 stages without promised dates.">
+<BaseLayout title="Roadmap | NozzleNote by BMR" description="NozzleNote by BMR has completed internal Windows QA and invite-only Closed Beta and is now in Open Beta, preparing a wider public download path ahead of Stable 1.0.">
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="roadmap-title">
       <p class="section-eyebrow">Roadmap</p>
-      <h1 id="roadmap-title">Release path: Internal Windows QA → Closed Beta → Open Beta → Stable 1.0.</h1>
-      <p>NozzleNote by BMR is currently in internal Windows QA. Closed Beta is planned and invite-only, Open Beta is a future public testing stage that is not scheduled yet, and Stable 1.0 is a future stable release that is not scheduled yet.</p>
+      <h1 id="roadmap-title">Release path: Internal Windows QA → Closed Beta → Open Beta (current) → Stable 1.0.</h1>
+      <p>NozzleNote by BMR has completed internal Windows QA and invite-only Closed Beta and is now in Open Beta. A signed Windows installer with auto-update exists; the download path is still being finalized before wider public announcement. Stable 1.0 is a future stable release that is not scheduled yet.</p>
       <p>NozzleNote is designed as a local-first desktop app that should not require login or cloud for the core maintenance workflow.</p>
       <div class="hero-actions"><a class="primary-link" href={withBase('/early-interest/')}>Join the Early Interest List</a><a class="secondary-link" href={withBase('/beta/')}>Learn about the Beta Status</a><a class="secondary-link" href={withBase('/download/')}>Read release preparation</a><a class="secondary-link" href={withBase('/release-notes/')}>Release Notes</a></div>
     </section>
-    <StatusNote title="Release note" tone="accent"><p>Closed Beta will be invite-only. Open Beta is planned for a later stage and is not scheduled yet. Public download is not available yet, and access or timing is not promised.</p></StatusNote>
+    <StatusNote title="Release note" tone="accent"><p>Open Beta is now underway following the completion of Closed Beta. A public installer exists but final validation is in progress, so a wider public download path is not open yet. Access or timing is not promised.</p></StatusNote>
     <section class="roadmap-section-group"><div class="section-heading"><p class="section-eyebrow">Visitor summary</p><h2>Current, next, later, and future.</h2></div><ReleaseChecklist items={visitorPath} ariaLabel="Visitor release path summary" /></section>
     <section class="roadmap-section-group"><div class="section-heading"><p class="section-eyebrow">Completed / in progress</p><h2>Website foundation and current development focus.</h2></div><ReleaseChecklist items={currentItems} ariaLabel="Completed and in-progress roadmap items" /></section>
     <section class="roadmap-section-group"><div class="section-heading"><p class="section-eyebrow">Planned public release path</p><h2>What needs to happen before files are public.</h2></div><ReleaseChecklist items={releasePath} ariaLabel="Planned public release path" /></section>

@@ -7,42 +7,46 @@ import { getAppScreenshot } from '../data/appScreenshots';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const coreFeatures = [
-  { title: 'Maintenance history', status: 'Core direction', description: 'Record dated maintenance events, service notes, parts used, consumables, observations, and follow-up context for each printer.' },
-  { title: 'Preventive maintenance', status: 'Core direction', description: 'Plan recurring care prompts for cleaning, inspection, lubrication, replacement checks, and other routine work without treating reminders as safety guarantees.' },
-  { title: 'Parts and consumables', status: 'Core direction', description: 'Keep practical records for nozzles, build surfaces, filters, lubricant, replacement parts, vendors, and notes that help explain printer history.' },
+  { title: 'Maintenance history', status: 'Implemented', description: 'Record dated maintenance events, service notes, parts used, consumables, observations, and follow-up context for each printer.' },
+  { title: 'Preventive maintenance', status: 'Implemented', description: 'Plan recurring care prompts for cleaning, inspection, lubrication, replacement checks, and other routine work without treating reminders as safety guarantees.' },
+  { title: 'Parts and consumables', status: 'Implemented', description: 'Keep practical records for nozzles, build surfaces, filters, lubricant, replacement parts, vendors, and notes that help explain printer history.' },
+  { title: 'Background maintenance reminders', status: 'Implemented', description: 'A system-tray presence and compact mini window surface overdue and upcoming tasks without keeping the full app open.' },
 ];
 
 const profileFeatures = [
-  { title: 'Printer profiles', status: 'In development', description: 'Printer profiles are planned as the starting point for manufacturer-independent printer identity, setup notes, installed parts, and maintenance context.' },
-  { title: 'Flexible model details', status: 'Planned', description: 'Future profile fields may describe selected printer families and user-owned equipment without manufacturer logos or partnership claims.' },
+  { title: 'Printer profiles', status: 'Implemented', description: 'Printer profiles are the starting point for manufacturer-independent printer identity, setup notes, installed parts, and maintenance context.' },
+  { title: 'Fleet view', status: 'Implemented', description: 'Operators managing multiple printers can switch to a fleet view with status badges across all registered printers.' },
+  { title: 'Cost and forecast insights', status: 'Implemented', description: 'The dashboard and printer details surface recorded maintenance costs and simple forecasting to help anticipate upcoming work.' },
   { title: 'Workshop context', status: 'Planned', description: 'Profiles may later capture usage notes, location, accessories, and other context that makes maintenance records easier to interpret.' },
 ];
 
 const directionItems = [
-  { title: 'Local-first app data', status: 'Direction', description: 'NozzleNote is being developed as a desktop app with maintenance records planned to stay local by default.' },
-  { title: 'Verified catalogs', status: 'Planned optional content', description: 'BMR Verified Catalogs are planned as optional content packs maintained by BMR for content quality and organization, not manufacturer approval.' },
+  { title: 'Local-first app data', status: 'Direction', description: 'NozzleNote is developed as a desktop app with maintenance records staying local by default.' },
+  { title: 'Curated Catalogs', status: 'Planned optional paid content', description: 'BMR Curated Catalogs are planned as optional, licensed content packs maintained by BMR for content quality and organization, not manufacturer approval or certification. Catalogs are grouped by manufacturer and printer series in-app; the licensing/purchasing flow is not live yet.' },
+  { title: 'Backup, restore, and reporting', status: 'Implemented', description: 'Local JSON backup and restore, CSV export, and printable per-printer maintenance reports are implemented and were validated during Closed Beta.' },
+  { title: 'Custom routine sharing', status: 'Implemented', description: 'User-authored maintenance routines can be exported to and imported from JSON files to share between printers or users.' },
   { title: 'Conservative workflow', status: 'Product goal', description: 'The product direction favors clear records, careful labels, and human review over broad compatibility or automated diagnosis promises.' },
 ];
 
 const featureScreenshotSections = [
   {
     title: 'Printer profiles',
-    note: 'Closed Beta preview slots for local printer records. Interface may change, and NozzleNote is not publicly available yet.',
+    note: 'Preview slots from an earlier Closed Beta build for local printer records. Fleet view is implemented but not yet pictured here.',
     ids: ['printer-registry-preview', 'add-printer-modal-preview'],
   },
   {
     title: 'Maintenance tasks',
-    note: 'Closed Beta preview slots for task planning and intervals. Interface may change before public release.',
+    note: 'Preview slots from an earlier Closed Beta build for task planning and intervals. Interface may change before wider public release.',
     ids: ['maintenance-tasks-preview', 'add-task-modal-preview'],
   },
   {
     title: 'Parts and inventory',
-    note: 'Closed Beta preview slots for local spare-part records and low-stock review.',
+    note: 'Preview slots from an earlier Closed Beta build for local spare-part records and low-stock review.',
     ids: ['parts-inventory-low-stock-preview', 'parts-low-stock-detail-preview'],
   },
   {
-    title: 'Backup and Import Preview',
-    note: 'Closed Beta preview slots for local JSON backup/export and read-only Import Preview. Import Preview does not restore or overwrite data.',
+    title: 'Backup, restore, and reporting',
+    note: 'Preview slots from an earlier Closed Beta build for local JSON backup/export. Full backup restore, CSV export, and printable reports are now implemented; updated screenshots are coming soon.',
     ids: ['backup-export-preview', 'backup-export-success-preview'],
   },
 ].map((section) => ({ ...section, screenshots: section.ids.map(getAppScreenshot) }));
@@ -61,9 +65,9 @@ const roadmapOnlyItems = [
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="features-title">
       <p class="section-eyebrow">Feature overview</p>
-      <h1 id="features-title">Clear maintenance records before bigger product promises.</h1>
+      <h1 id="features-title">Clear maintenance records, now in Open Beta.</h1>
       <p>
-        NozzleNote by BMR is being developed as an independent desktop maintenance tracker. This page separates core direction from planned and roadmap-only ideas.
+        NozzleNote by BMR is an independent desktop maintenance tracker, currently in Open Beta. This page separates implemented features from planned and roadmap-only ideas.
       </p>
       <div class="hero-actions" aria-label="Feature page links">
         <a class="primary-link" href={withBase('/docs/')}>Read docs</a>
@@ -93,14 +97,14 @@ const roadmapOnlyItems = [
     </section>
 
     <section class="feature-section" aria-labelledby="feature-screenshots-title">
-      <div class="section-heading"><p class="section-eyebrow">Closed Beta preview</p><h2 id="feature-screenshots-title">Feature screenshot slots by workflow.</h2><p>No login is required for the core maintenance workflow shown in this Closed Beta build. No cloud is required for the core maintenance workflow shown in this Closed Beta build. App records are stored locally by default in this build.</p></div>
+      <div class="section-heading"><p class="section-eyebrow">Beta preview</p><h2 id="feature-screenshots-title">Feature screenshot slots by workflow.</h2><p>No login or cloud is required for the core maintenance workflow. App records are stored locally by default.</p></div>
       {featureScreenshotSections.map((section) => (
         <article class="content-panel">
           <span class="status-pill">v0.2.0-beta.1 preview</span>
           <h3>{section.title}</h3>
           <p>{section.note}</p>
           <div class="screenshot-card-grid screenshot-card-grid--two">
-            {section.screenshots.map((screenshot) => <AppScreenshotCard screenshot={screenshot} badge="Closed Beta preview" compact />)}
+            {section.screenshots.map((screenshot) => <AppScreenshotCard screenshot={screenshot} badge="Beta preview" compact />)}
           </div>
         </article>
       ))}

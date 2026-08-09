@@ -26,11 +26,11 @@ const steps = [
 
 <section id="workflow" class="section-shell workflow-section" aria-labelledby="workflow-title">
   <div class="section-heading">
-    <p class="section-eyebrow">In-development product flow</p>
-    <h2 id="workflow-title">A planned loop from printer context to upcoming care.</h2>
+    <p class="section-eyebrow">Product flow</p>
+    <h2 id="workflow-title">A loop from printer context to upcoming care.</h2>
     <p>
-      The flow below is a compact storytelling preview of how NozzleNote is being shaped. It is not a released app flow,
-      and the interface visuals are Closed Beta v0.2.0-beta.1 previews that may change before public release.
+      The flow below is a compact storytelling preview of how NozzleNote works today in Open Beta. The interface
+      visuals are from an earlier v0.2.0-beta.1 build and may change before wider public release.
     </p>
   </div>
 
@@ -47,9 +47,9 @@ const steps = [
       ))}
     </ol>
 
-    <div class="workflow-preview-stack" aria-label="Closed Beta workflow screenshot previews">
+    <div class="workflow-preview-stack" aria-label="Beta workflow screenshot previews">
       {workflowScreenshots.map((screenshot) => (
-        <AppScreenshotCard screenshot={screenshot} badge="Closed Beta preview" compact />
+        <AppScreenshotCard screenshot={screenshot} badge="Beta preview" compact />
       ))}
     </div>
   </div>

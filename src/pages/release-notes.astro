@@ -5,9 +5,8 @@ import ReleaseChecklist from '../components/content/ReleaseChecklist.astro';
 import StatusNote from '../components/content/StatusNote.astro';
 
 const futureReleaseExamples = [
-  { title: 'v0.2.0-beta.1 — Closed Beta / Pre-release', status: 'Future structure example', description: 'Placeholder format only. A real entry would include release type, date, what changed, known issues, backup guidance, and a download availability note.' },
-  { title: 'v0.2.0-beta.2 — Closed Beta update', status: 'Future structure example', description: 'Placeholder format only. This planned version name is not a published build and does not have a date or download link.' },
-  { title: 'v0.3.0-open-beta.1 — future Open Beta', status: 'Future structure example', description: 'Placeholder format only. Open Beta is a future public testing stage and is not scheduled yet.' },
+  { title: 'v0.2.0-beta.1 — Closed Beta / Pre-release', status: 'Completed stage', description: 'Placeholder format only. A real public entry would include release type, date, what changed, known issues, backup guidance, and a download availability note.' },
+  { title: 'v0.3.0-open-beta.x — Open Beta', status: 'In progress internally', description: 'Open Beta builds exist with a signed installer and working auto-update, but detailed public release notes for this series are not published on this page yet.' },
 ];
 
 const futureEntryFields = [
@@ -19,20 +18,20 @@ const futureEntryFields = [
   'Download availability note without unreviewed installer links',
 ];
 ---
-<BaseLayout title="Release Notes Prepared for Future Beta Builds | NozzleNote by BMR" description="NozzleNote release notes are prepared for future beta builds; no public download, public beta, or published release notes are available yet.">
+<BaseLayout title="Release Notes Prepared for Future Beta Builds | NozzleNote by BMR" description="NozzleNote is in Open Beta, but detailed public release notes for the current build series are not published on this page yet.">
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="release-notes-title">
       <p class="section-eyebrow">Release Notes</p>
-      <h1 id="release-notes-title">Release notes are prepared for future beta and release builds.</h1>
-      <p>No public release notes are available yet because no public beta or public release build is available.</p>
-      <p><strong>Release notes listed here will appear only when actual beta or release builds are available. Do not treat planned version names as published releases.</strong></p>
+      <h1 id="release-notes-title">Public release notes are being prepared for the current Open Beta build.</h1>
+      <p>NozzleNote is in Open Beta with working builds and auto-update, but detailed public release notes are not published on this page yet.</p>
+      <p><strong>Entries listed here will appear only when reviewed for public release. Do not treat placeholder examples as published release notes.</strong></p>
       <div class="hero-actions" aria-label="Release notes actions">
         <a class="primary-link" href={withBase('/early-interest/')}>Join the Early Interest List</a>
         <a class="secondary-link" href={withBase('/beta/')}>View Beta Status</a>
       </div>
     </section>
 
-    <StatusNote title="Current release-note status" tone="accent"><p>No public download is available yet, and no planned version name below represents a published build.</p></StatusNote>
+    <StatusNote title="Current release-note status" tone="accent"><p>Open Beta builds exist and are signed/validated internally, but a public download link and detailed public release notes are not published on this page yet.</p></StatusNote>
 
     <section class="roadmap-section-group" aria-labelledby="future-release-examples-title">
       <div class="section-heading">

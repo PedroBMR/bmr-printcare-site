@@ -9,13 +9,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const backupScreenshot = getAppScreenshot('backup-export-preview');
 
 const futureDownloadFields = [
-  { title: 'Current beta version', status: 'Not public yet', description: 'Reserved for a reviewed future beta version value. No fake version is shown.' },
-  { title: 'Windows installer download', status: 'Inactive placeholder', description: 'Reserved for a real, reviewed public installer URL. No installer link is active today.' },
-  { title: 'Release notes link', status: 'Planned', description: 'Reserved for future release notes when public beta communication is ready.' },
+  { title: 'Current beta version', status: 'Open Beta, not public yet', description: 'The current build is Open Beta (v0.3.0-open-beta series) with a signed installer and working auto-update. A reviewed public version value is not shown here yet.' },
+  { title: 'Windows installer download', status: 'Exists internally, not public yet', description: 'A signed Windows installer is built and published for Open Beta testing. Final installer validation is in progress before a public link is added here.' },
+  { title: 'Release notes link', status: 'Planned', description: 'Reserved for public release notes once the current Open Beta build is validated for wider distribution.' },
   { title: 'Known limitations link', status: 'Planned', description: 'Reserved for future beta limitations and safety notes.' },
   { title: 'Backup recommendation', status: 'Planned', description: 'Future beta download guidance should remind users to export backups before updating or testing builds.' },
   { title: 'Feedback link', status: 'Not public yet', description: 'Reserved for a real feedback endpoint. No public beta feedback form is open yet.' },
-  { title: 'Windows compatibility notes', status: 'Planned', description: 'Reserved for reviewed Windows compatibility details before any public installer is offered.' },
+  { title: 'Windows compatibility notes', status: 'Planned', description: 'Reserved for reviewed Windows compatibility details before a public installer link is offered.' },
 ];
 
 const futureConfigFields = [
@@ -26,23 +26,23 @@ const futureConfigFields = [
   'PUBLIC_FEEDBACK_FORM_URL=',
 ];
 ---
-<BaseLayout title="Download Status | NozzleNote by BMR" description="NozzleNote by BMR is not publicly available yet. The app is in internal Windows QA and preparing for invite-only Closed Beta; no public download is available today.">
+<BaseLayout title="Download Status | NozzleNote by BMR" description="NozzleNote by BMR is in Open Beta after completing internal Windows QA and invite-only Closed Beta. A signed installer exists, but a wider public download link is not published here yet.">
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="download-title">
       <p class="section-eyebrow">Download status</p>
-      <h1 id="download-title">No public download is available yet.</h1>
-      <p>NozzleNote is not publicly available yet. The app is currently in internal Windows QA and preparing for invite-only Closed Beta.</p>
-      <p>This page is ready for a future beta download flow, but it does not offer a public installer today.</p>
+      <h1 id="download-title">Open Beta is underway; a wider public download link isn't posted here yet.</h1>
+      <p>NozzleNote has completed internal Windows QA and invite-only Closed Beta and is now in Open Beta, with a signed Windows installer and working auto-update. Final installer validation is being finished before this page links directly to it.</p>
+      <p>This page is ready for a public beta download flow, but it does not publish a direct installer link today.</p>
       <div class="hero-actions"><a class="primary-link" href={withBase('/early-interest/')}>Join the Early Interest List</a><a class="secondary-link" href={withBase('/beta/')}>Learn about the Beta Status</a><a class="secondary-link" href={withBase('/roadmap/')}>Follow the Roadmap</a></div>
     </section>
 
-    <StatusNote title="Current status" tone="accent"><p>No public download, public beta download, checkout, paid catalog, account system, cloud sync, mobile app, public beta feedback form, or support entitlement is active.</p></StatusNote>
+    <StatusNote title="Current status" tone="accent"><p>No public download link, checkout, paid catalog, account system, cloud sync, mobile app, public beta feedback form, or support entitlement is active on this page yet, even though an Open Beta installer exists internally.</p></StatusNote>
 
     <section class="roadmap-section-group" aria-labelledby="future-download-title">
       <div class="section-heading">
         <p class="section-eyebrow">Future beta download flow</p>
         <h2 id="future-download-title">Inactive placeholders for future download details.</h2>
-        <p>The fields below are placeholders for a future beta download flow. They are intentionally inactive while NozzleNote remains in internal Windows QA and Closed Beta preparation. Related readiness pages include <a href={withBase('/release-notes/')}>Release Notes</a>, <a href={withBase('/known-limitations/')}>Known Limitations</a>, and <a href={withBase('/feedback/')}>Feedback</a>.</p>
+        <p>The fields below are placeholders for the public beta download flow. They are intentionally inactive while final Open Beta installer validation wraps up. Related readiness pages include <a href={withBase('/release-notes/')}>Release Notes</a>, <a href={withBase('/known-limitations/')}>Known Limitations</a>, and <a href={withBase('/feedback/')}>Feedback</a>.</p>
       </div>
       <ReleaseChecklist items={futureDownloadFields} ariaLabel="Future beta download placeholders" />
     </section>
@@ -50,8 +50,8 @@ const futureConfigFields = [
     <section class="content-panel" aria-labelledby="backup-preview-title">
       <span class="status-pill">Beta safety preview</span>
       <h2 id="backup-preview-title">Backup/export guidance before any public installer.</h2>
-      <p>No public installer is available yet. This screenshot is from a Closed Beta build and does not indicate public download availability. Import Preview is read-only and does not restore or overwrite data.</p>
-      <AppScreenshotCard screenshot={backupScreenshot} badge="Closed Beta preview" />
+      <p>No public installer link is posted yet. This screenshot is from an earlier Closed Beta build and does not indicate wider public download availability. Backup restore, CSV export, and printable reports are implemented in the current Open Beta build.</p>
+      <AppScreenshotCard screenshot={backupScreenshot} badge="Beta preview" />
     </section>
 
     <section class="content-panel" aria-labelledby="future-config-title">

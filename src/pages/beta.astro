@@ -7,10 +7,10 @@ import AppScreenshotCard from '../components/content/AppScreenshotCard.astro';
 import { getAppScreenshot } from '../data/appScreenshots';
 
 const timeline = [
-  { title: 'Internal Windows QA', status: 'Current', description: 'Current internal testing focus before any public release path is opened.' },
-  { title: 'Closed Beta', status: 'Planned, invite-only', description: 'The next expected stage. Closed Beta participation will be limited and is not guaranteed by joining the Early Interest List.' },
-  { title: 'Open Beta', status: 'Future public testing stage, not scheduled yet', description: 'A later public testing stage may follow after Closed Beta readiness. No date or availability is promised.' },
-  { title: 'Stable 1.0', status: 'Future stable release, not scheduled yet', description: 'A future stable release depends on testing, packaging, documentation, safety review, and support readiness.' },
+  { title: 'Internal Windows QA', status: 'Completed', description: 'Internal testing validated core workflows before wider testing began.' },
+  { title: 'Closed Beta', status: 'Completed, invite-only', description: 'Closed Beta ran as a limited, invite-only stage and has concluded.' },
+  { title: 'Open Beta', status: 'In progress', description: 'NozzleNote is now in Open Beta. A signed Windows installer with auto-update exists; final installer validation is underway before the download path opens more widely. Joining the Early Interest List does not guarantee immediate access.' },
+  { title: 'Stable 1.0', status: 'Future stable release, not scheduled yet', description: 'A future stable release depends on Open Beta feedback, testing, packaging, documentation, safety review, and support readiness.' },
 ];
 
 const validationAreas = [
@@ -27,45 +27,43 @@ const validationAreas = [
 ];
 
 const coreAreas = [
-  { title: 'Printer profiles', status: 'Internal QA', description: 'Desktop profile structure is being prepared and tested before any public availability.' },
-  { title: 'Maintenance tasks', status: 'Preparing for Closed Beta', description: 'Task creation and maintenance planning flows are being prepared for invite-only validation.' },
-  { title: 'Maintenance logs', status: 'Internal QA', description: 'Maintenance history workflows are being checked for clarity and persistence.' },
-  { title: 'Parts and inventory', status: 'Preparing for Closed Beta', description: 'Parts tracking concepts are being prepared without any public paid catalog.' },
-  { title: 'Backup export', status: 'Internal QA', description: 'Backup export behavior is part of the local-first desktop readiness path.' },
-  { title: 'Safe import preview', status: 'Planned', description: 'Import preview safety remains part of release-path validation and does not imply a public restore workflow.' },
+  { title: 'Printer profiles', status: 'Implemented, validated in Closed Beta', description: 'Desktop profile structure, including a multi-printer fleet view, is implemented and was validated during Closed Beta.' },
+  { title: 'Maintenance tasks', status: 'Implemented, validated in Closed Beta', description: 'Task creation and maintenance planning flows, including custom routine export/import, are implemented and validated.' },
+  { title: 'Maintenance logs', status: 'Implemented, validated in Closed Beta', description: 'Maintenance history workflows, including cost and forecast insights, were checked for clarity and persistence.' },
+  { title: 'Parts and inventory', status: 'Implemented, validated in Closed Beta', description: 'Parts tracking is implemented; Curated Catalogs remain a planned paid content pack, not a live public catalog yet.' },
+  { title: 'Backup export and restore', status: 'Implemented, validated in Closed Beta', description: 'Backup export, CSV/PDF export, and backup restore are implemented and part of the local-first desktop readiness path.' },
+  { title: 'Auto-update', status: 'Implemented, Open Beta', description: 'The Windows installer signs and validates update manifests end to end; this was confirmed working during the first Open Beta publish.' },
 ];
 
 const unavailableItems = [
-  'Public download',
+  'Wider public download announcement',
   'Purchasing flow',
-  'Paid catalogs',
+  'Paid catalogs (Curated Catalogs)',
   'Account system',
   'Cloud sync',
   'Mobile app',
-  'Auto-updater',
-  'Full restore workflow',
   'Public beta feedback form',
   'Public support entitlement',
 ];
 
 const betaGallery = ['dashboard-first-run-preview', 'printer-registry-preview', 'maintenance-tasks-preview', 'parts-inventory-low-stock-preview', 'backup-export-preview', 'add-printer-modal-preview', 'add-task-modal-preview', 'parts-low-stock-detail-preview', 'parts-empty-state-preview', 'backup-export-success-preview'].map(getAppScreenshot);
 ---
-<BaseLayout title="Beta Status | NozzleNote by BMR" description="NozzleNote by BMR is not publicly available yet and is preparing for invite-only Closed Beta after internal Windows QA. Join the Early Interest List for future updates.">
+<BaseLayout title="Beta Status | NozzleNote by BMR" description="NozzleNote by BMR has completed internal Windows QA and invite-only Closed Beta and is now in Open Beta. Join the Early Interest List for future updates.">
   <main class="page-shell feature-page beta-page">
     <section class="page-hero" aria-labelledby="beta-title">
       <p class="section-eyebrow">Beta Status</p>
       <h1 id="beta-title">NozzleNote Beta Status</h1>
-      <p>NozzleNote by BMR is not publicly available yet. The app is currently in internal Windows QA and preparing for invite-only Closed Beta.</p>
-      <p>The website is being prepared for future beta communication, release notes, known limitations, screenshots, feedback instructions, and a future download flow. No public beta download is available today.</p>
+      <p>NozzleNote by BMR is now in Open Beta. Internal Windows QA and invite-only Closed Beta are complete, and a signed Windows installer with working auto-update exists.</p>
+      <p>The website is catching up to reflect Open Beta: release notes, known limitations, screenshots, and feedback instructions are being refreshed for the current build. A wider public download announcement is still being finalized while installer validation wraps up.</p>
       <div class="hero-actions" aria-label="Beta status actions">
         <a class="primary-link" href={withBase('/early-interest/')}>Join the Early Interest List</a>
         <a class="secondary-link" href={withBase('/roadmap/')}>Follow the Roadmap</a><a class="secondary-link" href={withBase('/release-notes/')}>Release Notes</a>
       </div>
-      <p class="safety-copy">Joining the list does not guarantee Closed Beta access, Open Beta timing, public release availability, pricing, compatibility, delivery, or support.</p>
+      <p class="safety-copy">Joining the list does not guarantee Open Beta access, timing, pricing, compatibility, delivery, or support.</p>
     </section>
 
     <section class="roadmap-section-group" aria-labelledby="beta-timeline-title">
-      <div class="section-heading"><p class="section-eyebrow">Release path</p><h2 id="beta-timeline-title">Beta status timeline.</h2><p>The emotional focus today is current internal Windows QA and the next planned invite-only Closed Beta stage.</p></div>
+      <div class="section-heading"><p class="section-eyebrow">Release path</p><h2 id="beta-timeline-title">Beta status timeline.</h2><p>Internal Windows QA and invite-only Closed Beta are complete. The current focus is finishing installer validation for the Open Beta stage.</p></div>
       <ReleaseChecklist items={timeline} ariaLabel="Beta status timeline" />
     </section>
 
@@ -77,7 +75,7 @@ const betaGallery = ['dashboard-first-run-preview', 'printer-registry-preview', 
     </section>
 
     <section class="roadmap-section-group" aria-labelledby="core-areas-title">
-      <div class="section-heading"><p class="section-eyebrow">Desktop readiness</p><h2 id="core-areas-title">Current desktop core areas being prepared or tested</h2><p>These areas are being prepared for internal QA and invite-only Closed Beta planning. They are not public yet.</p></div>
+      <div class="section-heading"><p class="section-eyebrow">Desktop readiness</p><h2 id="core-areas-title">Current desktop core areas</h2><p>These areas were validated through internal QA and invite-only Closed Beta and are now part of the Open Beta build. They are not part of a wider public download yet.</p></div>
       <ReleaseChecklist items={coreAreas} ariaLabel="Current desktop core areas being prepared or tested" />
     </section>
 
@@ -88,8 +86,8 @@ const betaGallery = ['dashboard-first-run-preview', 'printer-registry-preview', 
     </section>
 
     <section class="roadmap-section-group" aria-labelledby="screenshots-title">
-      <div class="section-heading"><p class="section-eyebrow">Closed Beta interface preview</p><h2 id="screenshots-title">Closed Beta interface previews</h2><p>These previews show selected areas of the current v0.2.0-beta.1 desktop build while NozzleNote is still preparing for invite-only Closed Beta.</p><p>Screenshots show an early Closed Beta build of NozzleNote by BMR. Interface, wording, and workflows may change before public release.</p></div>
-      <div class="screenshot-card-grid" aria-label="Closed Beta interface previews">{betaGallery.map((screenshot) => <AppScreenshotCard screenshot={screenshot} badge="Closed Beta preview" />)}</div>
+      <div class="section-heading"><p class="section-eyebrow">Beta interface preview</p><h2 id="screenshots-title">Interface previews</h2><p>These previews show selected areas of an earlier v0.2.0-beta.1 Closed Beta build. The current Open Beta build (v0.3.0-open-beta.5) has since added a fleet view, cost and forecast insights, CSV/PDF export, grouped catalogs, and background reminders — updated screenshots for these are coming soon.</p><p>Interface, wording, and workflows may still change before a wider public release.</p></div>
+      <div class="screenshot-card-grid" aria-label="Beta interface previews">{betaGallery.map((screenshot) => <AppScreenshotCard screenshot={screenshot} badge="Beta preview" />)}</div>
     </section>
 
     <section class="content-panel" aria-labelledby="readiness-resources-title">
