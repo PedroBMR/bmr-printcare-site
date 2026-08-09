@@ -9,8 +9,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const backupScreenshot = getAppScreenshot('backup-export-preview');
 
 const futureDownloadFields = [
-  { title: 'Current beta version', status: 'Open Beta, not public yet', description: 'The current build is Open Beta (v0.3.0-open-beta series) with a signed installer and working auto-update. A reviewed public version value is not shown here yet.' },
-  { title: 'Windows installer download', status: 'Exists internally, not public yet', description: 'A signed Windows installer is built and published for Open Beta testing. Final installer validation is in progress before a public link is added here.' },
+  { title: 'Current beta version', status: 'Open Beta, not linked here yet', description: 'The current build is Open Beta (v0.3.0-open-beta series) with a signed installer and working auto-update. A reviewed public version value is not shown here yet.' },
+  { title: 'Windows installer download', status: 'Built, not linked here yet', description: 'A signed Windows installer is built and published for Open Beta testing. Final installer validation is in progress before a public link is added here.' },
   { title: 'Release notes link', status: 'Planned', description: 'Reserved for public release notes once the current Open Beta build is validated for wider distribution.' },
   { title: 'Known limitations link', status: 'Planned', description: 'Reserved for future beta limitations and safety notes.' },
   { title: 'Backup recommendation', status: 'Planned', description: 'Future beta download guidance should remind users to export backups before updating or testing builds.' },
@@ -36,7 +36,7 @@ const futureConfigFields = [
       <div class="hero-actions"><a class="primary-link" href={withBase('/early-interest/')}>Join the Early Interest List</a><a class="secondary-link" href={withBase('/beta/')}>Learn about the Beta Status</a><a class="secondary-link" href={withBase('/roadmap/')}>Follow the Roadmap</a></div>
     </section>
 
-    <StatusNote title="Current status" tone="accent"><p>No public download link, checkout, paid catalog, account system, cloud sync, mobile app, public beta feedback form, or support entitlement is active on this page yet, even though an Open Beta installer exists internally.</p></StatusNote>
+    <StatusNote title="Current status" tone="accent"><p>No public download link, checkout, paid catalog, account system, cloud sync, mobile app, public beta feedback form, or support entitlement is active on this page yet, even though a signed Open Beta installer exists.</p></StatusNote>
 
     <section class="roadmap-section-group" aria-labelledby="future-download-title">
       <div class="section-heading">
