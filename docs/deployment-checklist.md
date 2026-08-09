@@ -23,4 +23,5 @@ Use this short checklist before evaluating a static deployment for NozzleNote by
 - Deploy only the generated `dist/` directory for static hosting.
 - Recheck the configured production domain before relying on canonical URLs or sitemap output.
 - Evaluate static hosts such as Netlify, Vercel, Cloudflare Pages, GitHub Pages, or similar providers later.
-- Do not add a sitemap, analytics beyond the conditional standard GA4 Google tag, contact forms, checkout, or public downloads until the launch plan is confirmed.
+- Confirm the generated `dist/sitemap-index.xml` lists only indexable routes and excludes the `noindex` legal pages.
+- Do not add analytics beyond the conditional standard GA4 Google tag, contact forms, checkout, or public downloads until the launch plan is confirmed.

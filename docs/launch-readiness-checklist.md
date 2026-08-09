@@ -38,7 +38,8 @@ NozzleNote by BMR is still in development. The website is a static public inform
 
 ## Deployment review
 
-- [ ] Confirm the production domain before changing canonical URL behavior, adding sitemap output, or updating `robots.txt` for a launch-specific strategy.
+- [ ] Confirm the production domain before changing canonical URL behavior, sitemap output, or `robots.txt` for a launch-specific strategy.
+- [ ] Confirm the Search Console property is verified and the sitemap is submitted, per `docs/search-console-setup.md`.
 - [ ] Confirm `public/favicon.svg` and `public/site.webmanifest` are appropriate for real browser testing.
 - [ ] Confirm the generated `dist/` directory is deployed to a static host only.
 - [ ] Confirm the host configuration does not inject analytics, cookie banners, trackers, forms, or third-party scripts without a separate review.

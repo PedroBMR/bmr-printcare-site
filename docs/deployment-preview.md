@@ -16,7 +16,7 @@ This note records the GitHub Pages setup for the static NozzleNote by BMR websit
 - Astro site URL: `astro.config.mjs` sets `site` to `https://nozzlenote.com` for canonical and Open Graph URLs on non-`noindex` pages.
 - Astro base path: no `base` is configured. Generated routes, internal links, static files, and Astro assets are emitted for the domain root.
 - Custom-domain artifact support: `public/CNAME` contains only `nozzlenote.com`, so the generated Pages artifact includes the required CNAME file.
-- Sitemap output is intentionally not configured yet.
+- Sitemap output: `@astrojs/sitemap` writes `sitemap-index.xml` and `sitemap-0.xml` to `dist/`, excluding the `noindex` legal routes. See `docs/search-console-setup.md`.
 
 ## Current public routes
 
