@@ -18,7 +18,7 @@ const isValidMeasurementId = /^G-[A-Z0-9]{6,20}$/.test(measurementId);
         <div class="cookie-consent__copy">
           <h2 id="cookie-consent-title">Analytics cookie settings</h2>
           <p id="cookie-consent-copy">
-            Basic analytics cookies help us understand website traffic. You can accept or reject analytics cookies, and the Privacy Notice explains the details.
+            Basic analytics (Google Analytics cookies and our own visit counter) help us understand which pages and buttons people use, how long they stay, and their city and device. You can accept or reject analytics, and the Privacy Notice explains the details.
           </p>
         </div>
         <div class="cookie-consent__actions" aria-label="Analytics consent choices">
@@ -107,8 +107,21 @@ const isValidMeasurementId = /^G-[A-Z0-9]{6,20}$/.test(measurementId);
       consentElement.hidden = false;
     };
 
+    // Our own visit counter (dashboard at pedrobortot.com.br/painel), same consent as GA4.
+    // data-aviso="site": no banner of its own, and it stops measuring once the tag is removed.
+    const loadCounter = () => {
+      if (document.getElementById('nozzlenote-counter')) return;
+      const counter = document.createElement('script');
+      counter.id = 'nozzlenote-counter';
+      counter.src = 'https://dados.pedrobortot.com.br/a.js';
+      counter.dataset.site = 'nozzlenote.com';
+      counter.dataset.aviso = 'site';
+      document.body.appendChild(counter);
+    };
+
     const loadAnalytics = () => {
       window[gaDisableKey] = false;
+      loadCounter();
 
       if (analyticsLoaded || document.querySelector('script[data-nozzlenote-ga4]')) {
         analyticsLoaded = true;
@@ -138,6 +151,8 @@ const isValidMeasurementId = /^G-[A-Z0-9]{6,20}$/.test(measurementId);
       setPreference(rejectedValue);
       window[gaDisableKey] = true;
       document.querySelectorAll('script[data-nozzlenote-ga4]').forEach((script) => script.remove());
+      document.getElementById('nozzlenote-counter')?.remove();
+      try { window.localStorage.removeItem('medicao_id'); } catch { /* storage blocked: nothing saved */ }
       analyticsLoaded = false;
       hideBanner();
       clearAnalyticsCookies();
