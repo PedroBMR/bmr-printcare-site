@@ -1,31 +1,27 @@
 ---
-import { withBase } from '../utils/paths';
-import FeatureGrid from '../components/content/FeatureGrid.astro';
-import FaqList from '../components/content/FaqList.astro';
-import StatusNote from '../components/content/StatusNote.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-const scope = [
-  { title: 'Website and release-preparation questions', status: 'Current scope', description: 'Current support is limited to public website context, roadmap clarity, and release-preparation information.' },
-  { title: 'App support', status: 'Future', description: 'App-specific support will be defined after a public release exists.' },
-  { title: 'Catalog support', status: 'Future', description: 'Curated Catalog support is not active because catalogs are not available yet.' },
-];
-const out = [
-  { title: 'Printer repair and warranty', status: 'Out of scope', description: 'NozzleNote by BMR does not provide manufacturer service, repair, warranty, safety, or hands-on troubleshooting support.' },
-  { title: 'Manufacturer channels', status: 'Out of scope', description: 'This website is not a manufacturer service portal and cannot speak for Bambu Lab, Creality, Anycubic, Prusa, or any other manufacturer.' },
-  { title: 'Emergency or safety support', status: 'Out of scope', description: 'Users should stop using unsafe equipment and consult qualified help or manufacturer documentation when safety is involved.' },
-];
-const faqs = [
-  { question: 'Is there a support desk?', answer: 'No. A support desk or form is not live yet. Future support channels will be defined before public release.' },
-  { question: 'Can I get help repairing my printer?', answer: 'NozzleNote is planned for maintenance records and planning. It is not a repair service or warranty channel.' },
-  { question: 'Can I download the app for support testing?', answer: 'No public download link is published on this website yet. NozzleNote is in Open Beta, and this page will be updated when a download flow is offered here.' },
-];
+import { withBase } from '../utils/paths';
 ---
-<BaseLayout title="Support | NozzleNote by BMR" description="Support expectations for NozzleNote by BMR while the app is in development. No support desk, repair service, or manufacturer channel is live.">
+
+<BaseLayout title="Support | NozzleNote" description="How to get help with NozzleNote, and what to send when something goes wrong.">
   <main class="page-shell feature-page">
-    <section class="page-hero" aria-labelledby="support-title"><p class="section-eyebrow">Support status</p><h1 id="support-title">Current support is limited while the app is in development.</h1><p>NozzleNote by BMR does not yet have a public app release, helpdesk, support form, paid support plan, or manufacturer service channel.</p><div class="hero-actions"><a class="primary-link" href={withBase('/docs/')}>Read docs</a><a class="secondary-link" href={withBase('/download/')}>Release preparation</a></div></section>
-    <StatusNote title="Before asking for support" tone="accent"><p>Please check the documentation preview, roadmap, release preparation page, and manufacturer disclaimer. Do not share private printer records, maintenance records, license data, payment data, or personal content through public channels.</p></StatusNote>
-    <section class="feature-section"><div class="section-heading"><p class="section-eyebrow">Current support scope</p><h2>What can be covered today.</h2></div><FeatureGrid items={scope} ariaLabel="Current and future support scope" /></section>
-    <section class="feature-section"><div class="section-heading"><p class="section-eyebrow">Out of scope</p><h2>What NozzleNote support does not cover.</h2></div><FeatureGrid items={out} ariaLabel="Out-of-scope support topics" /></section>
-    <section class="feature-section"><div class="section-heading"><p class="section-eyebrow">FAQ</p><h2>Current limitations.</h2></div><FaqList items={faqs} ariaLabel="Support FAQ" /></section>
+    <section class="page-hero" aria-labelledby="support-title">
+      <h1 id="support-title">Help with NozzleNote</h1>
+      <p>Write to <a href="mailto:contact@nozzlenote.com">contact@nozzlenote.com</a>.</p>
+      <div class="hero-actions"><a class="primary-link" href={withBase('/docs/troubleshooting/')}>Known problems</a><a class="secondary-link" href={withBase('/docs/')}>All guides</a></div>
+    </section>
+    <section class="content-panel" aria-labelledby="send-title">
+      <h2 id="send-title">What to send</h2>
+      <ul class="check-list">
+        <li>The version of the app, shown in Settings</li>
+        <li>The model of the printer, if the problem is with one</li>
+        <li>What you did, what you expected and what happened</li>
+      </ul>
+      <p>Do not send the access code of a printer, a license key or a password.</p>
+    </section>
+    <section class="content-panel" aria-labelledby="scope-title">
+      <h2 id="scope-title">Problems with the printer itself</h2>
+      <p>We help with the app. For repair, warranty or safety, talk to the manufacturer of the printer or to a technician.</p>
+    </section>
   </main>
 </BaseLayout>

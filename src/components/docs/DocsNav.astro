@@ -15,16 +15,16 @@ const { activePath = Astro.url.pathname } = Astro.props;
 const normalizedActivePath = normalizeRoute(activePath);
 
 const navItems: NavItem[] = [
-  { href: '/docs/', label: 'Docs hub' },
-  { href: '/docs/getting-started/', label: 'Getting started', status: 'Preview' },
-  { href: '/docs/printer-profiles/', label: 'Printer profiles', status: 'Preview' },
-  { href: '/docs/maintenance-history/', label: 'Maintenance history', status: 'Preview' },
-  { href: '/docs/preventive-maintenance/', label: 'Preventive maintenance', status: 'Preview' },
-  { href: '/docs/parts-and-consumables/', label: 'Parts and consumables', status: 'Preview' },
-  { href: '/docs/local-first-data/', label: 'Local-first data', status: 'Preview' },
-  { href: '/docs/catalogs/', label: 'Catalogs', status: 'Planned' },
-  { href: '/docs/backup-and-restore/', label: 'Backup and restore', status: 'Planned' },
-  { href: '/docs/troubleshooting/', label: 'Troubleshooting', status: 'Planned' },
+  { href: '/docs/', label: 'All guides' },
+  { href: '/docs/getting-started/', label: 'Getting started' },
+  { href: '/docs/printer-profiles/', label: 'Printers and connection' },
+  { href: '/docs/preventive-maintenance/', label: 'Services and maintenance day' },
+  { href: '/docs/maintenance-history/', label: 'Maintenance history' },
+  { href: '/docs/parts-and-consumables/', label: 'Parts and consumables' },
+  { href: '/docs/catalogs/', label: 'Maintenance catalogs' },
+  { href: '/docs/backup-and-restore/', label: 'Backup and restore' },
+  { href: '/docs/local-first-data/', label: 'Where your data is' },
+  { href: '/docs/troubleshooting/', label: 'Troubleshooting' },
 ];
 ---
 

@@ -3,25 +3,40 @@ import DocsLayout from '../../components/docs/DocsLayout.astro';
 ---
 
 <DocsLayout
-  title="Printer Profiles — Preview | NozzleNote by BMR"
-  description="Printer profile documentation preview for NozzleNote by BMR."
-  eyebrow="Documentation preview"
-  heading="Printer profiles preview."
-  intro="NozzleNote by BMR is in development, so this guide is an early documentation preview rather than final product instructions."
+  title="Printers and connection | NozzleNote"
+  description="How to connect a Bambu Lab printer, and what to do when it does not answer."
+  eyebrow="Docs"
+  heading="Printers and connection"
+  intro="How to connect a Bambu Lab printer, and what to do when it does not answer."
 >
-  <section class="docs-section" aria-labelledby="overview-title">
-    <h2 id="overview-title">Current direction</h2>
-    <ul class="plain-list">
-      <li>Profiles are planned to hold printer identity, setup notes, installed parts, and maintenance context.</li>
-      <li>Manufacturer names may be referenced only to help users describe their own equipment or future compatibility context.</li>
-      <li>Profiles do not imply manufacturer affiliation, certification, or support.</li>
+  <section class="docs-section" aria-labelledby="s1">
+    <h2 id="s1">Connect a Bambu Lab printer</h2>
+    <ol>
+      <li>The computer and the printer have to be on the same network.</li>
+      <li>On the printer screen, open the network settings and find the IP and the access code.</li>
+      <li>In the app, open the machine and choose “Connect”. Type both, and the total hours the printer shows.</li>
+      <li>LAN Only and Developer Mode can stay off.</li>
+    </ol>
+  </section>
 
+  <section class="docs-section" aria-labelledby="s2">
+    <h2 id="s2">What the app does with it</h2>
+    <p>It reads the state of the print and adds up the time. It does not send commands to the printer.</p>
+    <p>It counts while it is open, even if only in the tray. If a print was not seen from start to end, the app says so and asks you to check the total on the printer.</p>
+    <p>The access code is kept in the Windows credential store. It is never written to a backup.</p>
+  </section>
+
+  <section class="docs-section" aria-labelledby="s3">
+    <h2 id="s3">When it does not connect</h2>
+    <ul class="plain-list">
+      <li>“No answer”: check the IP and that the printer is on, on the same network. The IP can change when the router restarts.</li>
+      <li>“The printer refused the access code”: check the code on its screen and type it again.</li>
+      <li>“The printer identity changed”: the app did not send the code. If you replaced or reset the machine, type the code again.</li>
     </ul>
   </section>
 
-  <section class="content-panel" aria-labelledby="status-title">
-    <span class="status-pill">Preview</span>
-    <h2 id="status-title">Not final release documentation.</h2>
-    <p>Public app screenshots, final workflows, a wider public download, paid plans, Curated Catalogs, account features, and support desk procedures are not available yet.</p>
+  <section class="docs-section" aria-labelledby="s4">
+    <h2 id="s4">Other brands</h2>
+    <p>Register the printer and update the hours by hand. Services, parts, history and reports work the same way.</p>
   </section>
 </DocsLayout>

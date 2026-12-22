@@ -1,27 +1,36 @@
 ---
 import DocsLayout from '../../components/docs/DocsLayout.astro';
+import { withBase } from '../../utils/paths';
 ---
 
 <DocsLayout
-  title="Getting Started — Preview | NozzleNote by BMR"
-  description="Getting started with the NozzleNote by BMR documentation preview."
-  eyebrow="Documentation preview"
-  heading="Getting started preview."
-  intro="NozzleNote by BMR is in development, so this guide is an early documentation preview rather than final product instructions."
+  title="Getting started | NozzleNote"
+  description="Install the app, add a printer and get the first services on the list."
+  eyebrow="Docs"
+  heading="Getting started"
+  intro="Install the app, add a printer and get the first services on the list."
 >
-  <section class="docs-section" aria-labelledby="overview-title">
-    <h2 id="overview-title">Current direction</h2>
-    <ul class="plain-list">
-      <li>No public download link is published on this website yet.</li>
-      <li>Start by understanding the intended product scope: printer profiles, maintenance history, preventive prompts, parts notes, and local-first records.</li>
-      <li>Use the roadmap and release preparation page for current status.</li>
-
-    </ul>
+  <section class="docs-section" aria-labelledby="s1">
+    <h2 id="s1">Install</h2>
+    <ol>
+      <li>Download the installer from the <a href={withBase('/download/')}>download page</a> and open it.</li>
+      <li>If Windows shows a warning, the same page explains how to check the file.</li>
+      <li>The app asks for no account. It opens on the shelf, empty.</li>
+    </ol>
   </section>
 
-  <section class="content-panel" aria-labelledby="status-title">
-    <span class="status-pill">Preview</span>
-    <h2 id="status-title">Not final release documentation.</h2>
-    <p>Public app screenshots, final workflows, a wider public download, paid plans, Curated Catalogs, account features, and support desk procedures are not available yet.</p>
+  <section class="docs-section" aria-labelledby="s2">
+    <h2 id="s2">Add the first printer</h2>
+    <ol>
+      <li>Choose “Add printer” on the shelf and pick the brand and the model.</li>
+      <li>Type the total print hours the printer shows on its own screen.</li>
+      <li>For a Bambu Lab printer, <a href={withBase('/docs/printer-profiles/')}>connect it</a> so the hours add up on their own.</li>
+    </ol>
+  </section>
+
+  <section class="docs-section" aria-labelledby="s3">
+    <h2 id="s3">Give it services</h2>
+    <p>Import the <a href={withBase('/docs/catalogs/')}>catalog</a> of the model, or add your own services. Each one comes due after a number of hours, a number of days, or whichever comes first.</p>
+    <p>When you finish a service, choose “Log what I did”. The next due date is counted from there.</p>
   </section>
 </DocsLayout>

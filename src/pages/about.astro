@@ -11,19 +11,11 @@ const philosophyCards = [
   },
   {
     title: 'Practical printer care history',
-    body: 'The app is being built to keep maintenance notes, service events, parts context and routine care history easier to review.',
+    body: 'The app keeps maintenance notes, service events, parts context and routine care history easier to review.',
   },
   {
     title: 'Printer-focused context',
     body: 'Each printer can have its own profile, setup notes and maintenance context, so records do not have to live in unrelated files or messages.',
-  },
-  {
-    title: 'Planned Curated Catalogs direction',
-    body: 'BMR Curated Catalogs are planned as optional, licensed catalog packs reviewed by BMR for structure and maintenance context, grouped by manufacturer and printer series in-app. They are not manufacturer-approved, certified or official catalogs, and purchasing is not live yet.',
-  },
-  {
-    title: 'Transparent roadmap',
-    body: 'The website explains what is current, what is planned and what is not available yet, so visitors can follow development without mistaking future plans for live features.',
   },
 ];
 
@@ -39,22 +31,11 @@ const notList = [
 ];
 
 const hasOfficialSocialLinks = officialSocialLinks.length > 0;
-
-const statusList = [
-  'no public download link is published on this website',
-  'no checkout is active',
-  'no paid plan is active',
-  'no paid catalog is active',
-  'no license activation is active',
-  'no account system is active',
-  'no active support plan exists',
-  'no crowdfunding pledge is active',
-];
 ---
 
 <BaseLayout
-  title="About NozzleNote by BMR"
-  description="The story behind NozzleNote by BMR — an independent local-first 3D printer maintenance logbook now in Open Beta after completing Internal Windows QA and invite-only Closed Beta."
+  title="About | NozzleNote"
+  description="The story behind NozzleNote by BMR — an independent local-first 3D printer maintenance logbook"
 >
   <main class="page-shell about-page">
     <section class="about-hero" aria-labelledby="about-title">
@@ -62,16 +43,15 @@ const statusList = [
         <p class="section-eyebrow">About NozzleNote by BMR</p>
         <h1 id="about-title">Built from a real maintenance problem.</h1>
         <p>
-          NozzleNote by BMR is being built by Pedro Luiz BMR as an independent, local-first desktop workspace for 3D printer maintenance. The goal is simple: make routine care, parts notes, service history and maintenance context easier to keep in one place — without turning printer care into guesswork.
+          NozzleNote by BMR is made by Pedro Luiz BMR as an independent, local-first desktop workspace for 3D printer maintenance. The goal is simple: make routine care, parts notes, service history and maintenance context easier to keep in one place.
         </p>
         <ul class="about-chip-list" aria-label="NozzleNote status highlights">
-          <li>Now in Open Beta</li>
           <li>Independent product</li>
           <li>App records local by default</li>
         </ul>
         <div class="hero-actions">
-          <a class="primary-link" href={withBase('/roadmap/')}>View roadmap</a>
-          <a class="secondary-link" href={withBase('/docs/')}>Read the docs preview</a>
+          <a class="primary-link" href={withBase('/features/')}>See what it does</a>
+          <a class="secondary-link" href={withBase('/docs/')}>Read the docs</a>
         </div>
       </div>
       <BuilderPlaceholder
@@ -94,7 +74,7 @@ const statusList = [
           That scattered context can make it harder to remember what was cleaned, when a part was replaced, what issue happened before, which notes belong to which printer and what maintenance context should be reviewed next.
         </p>
         <p>
-          NozzleNote is being built to organize that context in a local-first desktop app, so maintenance records can stay close to the user and easier to review.
+          NozzleNote organizes that context in a desktop app, so maintenance records stay close to the user and easier to review.
         </p>
       </div>
       <div class="about-insight-grid" aria-label="Why maintenance records get scattered">
@@ -111,7 +91,7 @@ const statusList = [
         <article class="about-mini-card">
           <span class="about-mini-card__icon" aria-hidden="true">03</span>
           <h3>History matters</h3>
-          <p>NozzleNote is being built to make printer-care history easier to keep in one focused workspace.</p>
+          <p>NozzleNote keeps the history of each printer in one place.</p>
         </article>
       </div>
     </section>
@@ -130,7 +110,7 @@ const statusList = [
         <p class="section-eyebrow">Founder-led product</p>
         <h2 id="founder-title">Founder &amp; Builder</h2>
         <p>
-          NozzleNote by BMR is being built by Pedro Luiz BMR, an independent builder creating a focused maintenance workspace for 3D printer owners. The product is not being positioned as a slicer, printer controller, print farm manager or manufacturer platform. It is a maintenance-focused tool shaped around the practical reality of taking care of printers over time.
+          NozzleNote by BMR is made by Pedro Luiz BMR, an independent builder creating a focused maintenance workspace for 3D printer owners. The product is not being positioned as a slicer, printer controller, print farm manager or manufacturer platform. It is a maintenance-focused tool shaped around the practical reality of taking care of printers over time.
         </p>
       </div>
     </section>
@@ -151,10 +131,6 @@ const statusList = [
           <span>NN</span>
           <strong>Builder</strong>
         </div>
-        <h3>A founder character, not a launch claim</h3>
-        <p>
-          The Builder supports the founder story while the product remains in development. He does not indicate an active download, checkout, account system, paid plan or catalog release.
-        </p>
       </div>
     </section>
 
@@ -162,7 +138,7 @@ const statusList = [
       <div class="section-heading">
         <p class="section-eyebrow">Product philosophy</p>
         <h2 id="philosophy-title">What NozzleNote is designed to be</h2>
-        <p>These directions describe the intended product shape while the desktop app remains in development.</p>
+        
       </div>
       <div class="content-grid about-philosophy-grid">
         {philosophyCards.map((card) => (
@@ -179,7 +155,7 @@ const statusList = [
         <p class="section-eyebrow">Focused scope</p>
         <h2 id="not-title">What NozzleNote is not</h2>
         <p>
-          NozzleNote is intentionally focused. It is being built as a maintenance logbook and care-context workspace, not as a tool to control printers, slice files or replace manufacturer software.
+          NozzleNote is intentionally focused. It is a maintenance logbook, not a tool to control printers, slice files or replace manufacturer software.
         </p>
       </div>
       <div class="section-card">
@@ -189,24 +165,6 @@ const statusList = [
       </div>
     </section>
 
-    <section class="about-split about-split--reverse" aria-labelledby="status-title">
-      <div class="section-card">
-        <ul class="about-check-list" aria-label="Current product status limitations">
-          {statusList.map((item) => <li>{item}</li>)}
-        </ul>
-      </div>
-      <div class="section-heading">
-        <p class="section-eyebrow">Current stage</p>
-        <h2 id="status-title">Still being built</h2>
-        <p>
-          NozzleNote is in Open Beta, with a signed Windows installer and working auto-update. This website explains the product direction, roadmap, planned commercial model and release preparation, but it does not publish a direct installer link today.
-        </p>
-        <div class="hero-actions">
-          <a class="primary-link" href={withBase('/roadmap/')}>View roadmap</a>
-          <a class="secondary-link" href={withBase('/docs/')}>Read docs preview</a>
-        </div>
-      </div>
-    </section>
 
 
     {hasOfficialSocialLinks && (
@@ -215,7 +173,7 @@ const statusList = [
           <p class="section-eyebrow">Follow the build</p>
           <h2 id="about-social-title">Follow NozzleNote by BMR updates</h2>
           <p>
-            Follow NozzleNote by BMR as the project moves through Open Beta and toward a wider public release.
+            News about the app, on the official profiles.
           </p>
         </div>
         <div class="section-card">

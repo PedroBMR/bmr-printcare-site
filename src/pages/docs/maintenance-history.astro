@@ -3,25 +3,29 @@ import DocsLayout from '../../components/docs/DocsLayout.astro';
 ---
 
 <DocsLayout
-  title="Maintenance History — Preview | NozzleNote by BMR"
-  description="Maintenance history documentation preview for NozzleNote by BMR."
-  eyebrow="Documentation preview"
-  heading="Maintenance history preview."
-  intro="NozzleNote by BMR is in development, so this guide is an early documentation preview rather than final product instructions."
+  title="Maintenance history | NozzleNote"
+  description="What is recorded when you log a service, and how to get it out of the app."
+  eyebrow="Docs"
+  heading="Maintenance history"
+  intro="What is recorded when you log a service, and how to get it out of the app."
 >
-  <section class="docs-section" aria-labelledby="overview-title">
-    <h2 id="overview-title">Current direction</h2>
+  <section class="docs-section" aria-labelledby="s1">
+    <h2 id="s1">What each record keeps</h2>
     <ul class="plain-list">
-      <li>Maintenance history is planned for dated service notes, parts used, observations, and follow-up context.</li>
-      <li>Records are intended to help users review what changed over time.</li>
-      <li>NozzleNote does not replace inspection, repair judgement, manufacturer documentation, or safety procedures.</li>
-
+      <li>Date and print hours of the machine</li>
+      <li>The service, and the parts it used</li>
+      <li>Your notes</li>
+      <li>Whether it was completed or a problem was found</li>
     </ul>
   </section>
 
-  <section class="content-panel" aria-labelledby="status-title">
-    <span class="status-pill">Preview</span>
-    <h2 id="status-title">Not final release documentation.</h2>
-    <p>Public app screenshots, final workflows, a wider public download, paid plans, Curated Catalogs, account features, and support desk procedures are not available yet.</p>
+  <section class="docs-section" aria-labelledby="s2">
+    <h2 id="s2">Problems</h2>
+    <p>Log a service as a problem and the machine gets a red tag on the shelf until you log the fix.</p>
+  </section>
+
+  <section class="docs-section" aria-labelledby="s3">
+    <h2 id="s3">Report and spreadsheet</h2>
+    <p>On the page of a machine, “Print report” makes a report to print or save as PDF. “CSV” makes a file that opens in a spreadsheet.</p>
   </section>
 </DocsLayout>

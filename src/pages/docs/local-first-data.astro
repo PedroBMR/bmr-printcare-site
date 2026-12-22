@@ -1,27 +1,35 @@
 ---
 import DocsLayout from '../../components/docs/DocsLayout.astro';
+import { withBase } from '../../utils/paths';
 ---
 
 <DocsLayout
-  title="Local-First Data — Preview | NozzleNote by BMR"
-  description="Local-first data documentation preview for NozzleNote by BMR."
-  eyebrow="Documentation preview"
-  heading="Local-first data preview."
-  intro="NozzleNote by BMR is in development, so this guide is an early documentation preview rather than final product instructions."
+  title="Where your data is | NozzleNote"
+  description="What stays on the computer and when the app uses the internet."
+  eyebrow="Docs"
+  heading="Where your data is"
+  intro="What stays on the computer and when the app uses the internet."
 >
-  <section class="docs-section" aria-labelledby="overview-title">
-    <h2 id="overview-title">Current direction</h2>
-    <ul class="plain-list">
-      <li>App maintenance records are planned to stay local by default.</li>
-      <li>Future backup, restore, export, account, sync, or mobile behavior is not final.</li>
-      <li>Website GA4 analytics, when configured, are separate basic website measurement and should not receive app maintenance records.</li>
+  <section class="docs-section" aria-labelledby="s1">
+    <h2 id="s1">On your computer</h2>
+    <p>Printers, services, history, parts and settings are in a database file on your computer. There is no account and no cloud copy.</p>
+  </section>
 
+  <section class="docs-section" aria-labelledby="s2">
+    <h2 id="s2">When the app uses the internet</h2>
+    <ul class="plain-list">
+      <li>To look for an update, when you ask for it in Settings or open the catalogs</li>
+      <li>To download the update, if you choose to install it</li>
     </ul>
   </section>
 
-  <section class="content-panel" aria-labelledby="status-title">
-    <span class="status-pill">Preview</span>
-    <h2 id="status-title">Not final release documentation.</h2>
-    <p>Public app screenshots, final workflows, a wider public download, paid plans, Curated Catalogs, account features, and support desk procedures are not available yet.</p>
+  <section class="docs-section" aria-labelledby="s3">
+    <h2 id="s3">On your network</h2>
+    <p>If you connect a Bambu Lab printer, the app talks to it directly on your local network.</p>
+  </section>
+
+  <section class="docs-section" aria-labelledby="s4">
+    <h2 id="s4">This website</h2>
+    <p>The website and the app are separate. What the website collects is in the <a href={withBase('/privacy/')}>privacy notice</a>.</p>
   </section>
 </DocsLayout>

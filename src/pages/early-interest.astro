@@ -9,17 +9,17 @@ const hasOfficialSocialLinks = officialSocialLinks.length > 0;
 ---
 
 <BaseLayout
-  title="Early Interest List — NozzleNote by BMR"
-  description="Join the NozzleNote by BMR Early Interest List for occasional product updates, roadmap notes and future release information while the app is still in development."
+  title="Email list | NozzleNote"
+  description="Get an email when NozzleNote licenses for 4 printers or more are on sale, and about new versions."
 >
   <main class="page-shell early-interest-page">
     <section class="page-hero early-interest-hero" aria-labelledby="early-interest-title">
-      <p class="section-eyebrow">Early interest</p>
-      <h1 id="early-interest-title">Join the Early Interest List</h1>
-      <p>NozzleNote by BMR is still in development. Join the early interest list to receive occasional progress updates, roadmap notes, and future release information.</p>
-      <p class="hero-reassurance">No preorder. No checkout. No unrelated marketing. Only occasional updates as the product develops.</p>
+      
+      <h1 id="early-interest-title">Join the email list</h1>
+      <p>We write when licenses for 4 printers or more are on sale, and about new versions. The app is free for up to 3 printers and you do not need to join the list to use it.</p>
+      <p class="hero-reassurance">Nothing is sold here.</p>
       <div class="safety-note" role="note">
-        Joining the Early Interest List does not create a purchase, license, early access right, delivery promise, support entitlement or crowdfunding pledge.
+        Joining the list does not create a purchase, license, early access right, delivery promise, support entitlement or crowdfunding pledge.
       </div>
     </section>
 
@@ -27,13 +27,13 @@ const hasOfficialSocialLinks = officialSocialLinks.length > 0;
       <div class="form-card">
         <div class="form-heading">
           <p class="section-eyebrow">NozzleNote by BMR</p>
-          <h2 id="form-title">Early Interest form</h2>
-          <p>Use this form to share broad product interest while the desktop app is still in development.</p>
+          <h2 id="form-title">Email list</h2>
+          <p>Only the email and the type of user are required.</p>
         </div>
 
         {isFormConfigured ? (
           <form class="interest-form" method="POST" action={formEndpoint} data-early-interest-form novalidate>
-            <input type="hidden" name="_subject" value="NozzleNote by BMR Early Interest List submission" />
+            <input type="hidden" name="_subject" value="NozzleNote by BMR email list submission" />
             <label class="hidden-field" aria-hidden="true">Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
 
             <div class="field-group">
@@ -97,24 +97,24 @@ const hasOfficialSocialLinks = officialSocialLinks.length > 0;
               <span>I agree to receive occasional product updates about NozzleNote by BMR. I understand I can unsubscribe at any time.</span>
             </label>
 
-            <button class="primary-link submit-button" type="submit" data-submit-label="Join the Early Interest List">Join the Early Interest List</button>
+            <button class="primary-link submit-button" type="submit" data-submit-label="Join the list">Join the list</button>
             <p class="form-status" data-form-status aria-live="polite"></p>
           </form>
         ) : (
           <div class="unavailable-card" role="status">
-            <p>The Early Interest form is not configured yet. You can contact us at <a href="mailto:contact@nozzlenote.com">contact@nozzlenote.com</a>.</p>
+            <p>The form is not available right now. You can contact us at <a href="mailto:contact@nozzlenote.com">contact@nozzlenote.com</a>.</p>
           </div>
         )}
       </div>
 
-      <aside class="policy-card" aria-label="Early Interest List notes">
+      <aside class="policy-card" aria-label="Email list notes">
         <h2>Before you submit</h2>
         <p>By submitting this form, you agree that NozzleNote by BMR may use your email address and submitted answers to send occasional product updates, roadmap notes and future release information, and to understand early product interest. You can unsubscribe or request removal at any time by contacting <a href="mailto:contact@nozzlenote.com">contact@nozzlenote.com</a>.</p>
-        <p>This is not a preorder, paid supporters program, beta access promise, license reservation, support entitlement or crowdfunding pledge. NozzleNote by BMR is still in development.</p>
-        <p>Early Interest List data must not be sold. Early Interest List submissions must not be shared with printer manufacturers, advertisers, data brokers or unrelated third parties. Early Interest List data must not be used for unrelated marketing.</p>
+        <p>This is not a preorder, paid supporters program, beta access promise, license reservation, support entitlement or crowdfunding pledge.</p>
+        <p>Email list data must not be sold. Email list submissions must not be shared with printer manufacturers, advertisers, data brokers or unrelated third parties. Email list data must not be used for unrelated marketing.</p>
         {hasOfficialSocialLinks && (
           <div class="interest-social-note">
-            <p>You can also follow the build on official NozzleNote by BMR social profiles. Following a social profile does not join the Early Interest List or create beta access.</p>
+            <p>You can also follow the build on official NozzleNote by BMR social profiles. Following a social profile does not join the email list or create beta access.</p>
             <ul class="social-link-list" aria-label="Official NozzleNote by BMR social links">
               {officialSocialLinks.map((link) => (
                 <li>
@@ -138,7 +138,7 @@ const hasOfficialSocialLinks = officialSocialLinks.length > 0;
     if (!(form instanceof HTMLFormElement)) return;
     const status = form.querySelector('[data-form-status]');
     const button = form.querySelector('button[type="submit"]');
-    const defaultLabel = button?.getAttribute('data-submit-label') || 'Join the Early Interest List';
+    const defaultLabel = button?.getAttribute('data-submit-label') || 'Join the list';
 
     form.addEventListener('submit', async (event) => {
       if (!form.checkValidity()) return;
@@ -146,7 +146,7 @@ const hasOfficialSocialLinks = officialSocialLinks.length > 0;
       if (!(button instanceof HTMLButtonElement)) return;
       button.disabled = true;
       button.textContent = 'Submitting…';
-      if (status) status.textContent = 'Submitting your Early Interest List request…';
+      if (status) status.textContent = 'Submitting your email list request…';
 
       try {
         const response = await fetch(form.action, {
@@ -156,7 +156,7 @@ const hasOfficialSocialLinks = officialSocialLinks.length > 0;
         });
         if (!response.ok) throw new Error('Form submission failed');
         form.reset();
-        if (status) status.textContent = 'Thanks for joining the NozzleNote by BMR Early Interest List. We may send occasional product updates, roadmap notes and future release information.';
+        if (status) status.textContent = 'Thanks for joining the NozzleNote by BMR email list. We may send occasional product updates, roadmap notes and future release information.';
       } catch {
         if (status) status.textContent = 'Something went wrong while submitting the form. Please try again or contact us at contact@nozzlenote.com.';
       } finally {
