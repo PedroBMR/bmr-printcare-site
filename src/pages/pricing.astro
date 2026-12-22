@@ -1,25 +1,96 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { isOnSale, plans } from '../data/plans';
 import { withBase } from '../utils/paths';
+
+const questions = [
+  ['Is there a subscription?', 'No. You pay once and the license does not expire. Nothing is charged again on its own.'],
+  ['What does “1 year of updates” mean?', 'You get every new version released in the year after you buy. After that the app keeps working, and renewing for another year is optional.'],
+  ['What counts as a printer?', 'Each active machine in the app, of any brand. An archived one does not count.'],
+  ['What if I pass the limit?', 'You cannot add another printer until you archive one or change the license. What you already registered keeps working.'],
+  ['How do I receive the license?', 'By email, as a code that you paste in the app. We make each code by hand and send it within 2 business days.'],
+  ['Does the app need internet to accept it?', 'No. The code is checked on your computer.'],
+  ['Can I get my money back?', 'Yes, within 14 days of the purchase, for any reason.'],
+];
 ---
 
-<BaseLayout title="Price | NozzleNote" description="NozzleNote is free for up to 3 printers, with every feature. More printers need a license.">
+<BaseLayout title="Price | NozzleNote" description="NozzleNote is free for up to 3 printers. For more printers, one payment from US$ 39, with 1 year of updates.">
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="pricing-title">
       <h1 id="pricing-title">Free for up to 3 printers</h1>
-      <p>Every feature is included, with no time limit and no account. A license raises the number of printers. It does not unlock features.</p>
-      <div class="hero-actions"><a class="primary-link" href={withBase('/download/')}>Download for Windows</a></div>
+      <p>For more printers you pay once. Every plan, the free one included, has all the features.</p>
     </section>
 
-    <section class="content-panel" aria-labelledby="more-title">
-      <h2 id="more-title">4 printers or more</h2>
-      <p>Licenses are not on sale yet. Leave your email and say how many printers you have: we write when they are.</p>
-      <p><a href={withBase('/early-interest/')}>Tell me when licenses are on sale</a></p>
+    <section aria-labelledby="plans-title">
+      <h2 id="plans-title" class="plans-title">Plans</h2>
+      <ul class="plans">
+        <li>
+          <h3>Up to 3 printers</h3>
+          <p class="plan-price">Free</p>
+          <p>No account, no time limit.</p>
+          <a class="secondary-link" href={withBase('/download/')}>Download for Windows</a>
+        </li>
+        {plans.map((plan) => (
+          <li>
+            <h3>{plan.printers}</h3>
+            <p class="plan-price">{plan.price}</p>
+            <p>One payment. 1 year of updates.</p>
+            {isOnSale && <a class="secondary-link" href={plan.buyUrl} aria-label={`Buy the license: ${plan.printers}`}>Buy</a>}
+          </li>
+        ))}
+      </ul>
+      {!isOnSale && (
+        <p class="plans-note">
+          Licenses are not on sale yet. <a href={withBase('/early-interest/')}>Leave your email</a> and we write when they are.
+        </p>
+      )}
+      <p class="plans-note">
+        Prices in US dollars. Taxes may be added at checkout, depending on your country. The payment is processed by a
+        merchant of record, the company that sells you the license on our behalf and sends the receipt.
+      </p>
     </section>
 
-    <section class="content-panel" aria-labelledby="limit-title">
-      <h2 id="limit-title">What happens at the limit</h2>
-      <p>The app does not let you add the fourth printer. Everything you already registered keeps working, and so do backup and restore. An archived printer does not count.</p>
+    <section class="content-panel" aria-labelledby="questions-title">
+      <h2 id="questions-title">Before you buy</h2>
+      <dl class="questions">
+        {questions.map(([question, answer]) => (
+          <div>
+            <dt>{question}</dt>
+            <dd>{answer}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        The full rules are in the <a href={withBase('/license-terms/')}>license terms</a> and the
+        <a href={withBase('/refund-policy/')}>refund policy</a>. Try the free plan first: it is the same app.
+      </p>
     </section>
   </main>
 </BaseLayout>
+
+<style>
+  .plans-title { margin: 0 0 1.25rem; font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border: 1px solid var(--color-border); border-radius: 12px; }
+  .plans li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1.5rem; }
+  .plans li + li { border-left: 1px solid var(--color-border); }
+  .plans h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+  .plans p { margin: 0; color: var(--color-text-muted); line-height: 1.5; }
+  .plans .plan-price { color: var(--color-text); font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .plans a { margin-top: 0.75rem; }
+  .plans-note { max-width: 70ch; margin: 1rem 0 0; color: var(--color-text-muted); line-height: 1.6; }
+  .plans-note a { color: var(--color-accent); }
+  .questions { margin: 1rem 0; }
+  .questions > div { display: grid; grid-template-columns: 16rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--color-border); }
+  .questions dt { font-weight: 600; }
+  .questions dd { margin: 0; color: var(--color-text-muted); line-height: 1.6; }
+  @media (max-width: 900px) {
+    .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plans li:nth-child(3) { border-left: 0; }
+    .plans li:nth-child(n + 3) { border-top: 1px solid var(--color-border); }
+  }
+  @media (max-width: 560px) {
+    .plans { grid-template-columns: minmax(0, 1fr); }
+    .plans li + li { border-left: 0; border-top: 1px solid var(--color-border); }
+    .questions > div { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

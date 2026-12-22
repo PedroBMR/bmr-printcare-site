@@ -29,8 +29,7 @@ const legalLinks: LegalLink[] = [
 
 const supportLinks: LegalLink[] = [
   { label: 'Support hub', href: '/support/' },
-  { label: 'Release preparation', href: '/download/' },
-  { label: 'Roadmap', href: '/roadmap/' },
+  { label: 'Price', href: '/pricing/' },
 ];
 ---
 
@@ -64,7 +63,7 @@ const supportLinks: LegalLink[] = [
         </section>
 
         <section>
-          <h2>Helpful context</h2>
+          <h2>Help</h2>
           <ul>
             {supportLinks.map((link) => (
               <li><a href={withBase(link.href)}>{link.label}</a></li>
