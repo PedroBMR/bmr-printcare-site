@@ -1,117 +1,64 @@
 ---
-import { withBase } from '../utils/paths';
-import FeatureGrid from '../components/content/FeatureGrid.astro';
-import StatusNote from '../components/content/StatusNote.astro';
-import AppScreenshotCard from '../components/content/AppScreenshotCard.astro';
-import { getAppScreenshot } from '../data/appScreenshots';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureGrid from '../components/content/FeatureGrid.astro';
+import { withBase } from '../utils/paths';
 
-const coreFeatures = [
-  { title: 'Maintenance history', status: 'Implemented', description: 'Record dated maintenance events, service notes, parts used, consumables, observations, and follow-up context for each printer.' },
-  { title: 'Preventive maintenance', status: 'Implemented', description: 'Plan recurring care prompts for cleaning, inspection, lubrication, replacement checks, and other routine work without treating reminders as safety guarantees.' },
-  { title: 'Parts and consumables', status: 'Implemented', description: 'Keep practical records for nozzles, build surfaces, filters, lubricant, replacement parts, vendors, and notes that help explain printer history.' },
-  { title: 'Background maintenance reminders', status: 'Implemented', description: 'A system-tray presence and compact mini window surface overdue and upcoming tasks without keeping the full app open.' },
+const groups = [
+  {
+    id: 'day',
+    title: 'Deciding what to do',
+    items: [
+      { title: 'The shelf', description: 'All machines on one screen, each with its next services. Only what is wrong gets a color.' },
+      { title: 'Maintenance day', description: 'Everything late or close to due, grouped by machine. Print the list, or tick it on the screen and save it all at once.' },
+      { title: 'By hours or by days', description: 'A service can come due after a number of print hours, a number of days, or whichever comes first.' },
+      { title: 'Notifications', description: 'At most one Windows notification a day when something is due. A small window shows the tasks of the day.' },
+    ],
+  },
+  {
+    id: 'machine',
+    title: 'Knowing each machine',
+    items: [
+      { title: 'Automatic hours', description: 'For Bambu Lab printers on your network. The app counts what it sees printing and marks what it had to estimate.' },
+      { title: 'Guided checkup', description: 'For P1P and P1S: a few questions about what you see on the machine tell you which service to do first.' },
+      { title: 'Machine record', description: 'Services, parts and cost over the hours of the printer, with a report to print.' },
+      { title: 'Maintenance catalogs', description: 'Ready routines by model, free, that you can change after importing. They are made by BMR, not by the manufacturers.' },
+    ],
+  },
+  {
+    id: 'shop',
+    title: 'Keeping the shop in order',
+    items: [
+      { title: 'Parts', description: 'Stock, minimum quantity and cost. Logging a service takes the part out of the drawer.' },
+      { title: 'Backup and restore', description: 'One file with all your data, that you can check before restoring. The app also keeps a daily copy on the computer.' },
+      { title: 'Spreadsheets', description: 'History and stock movements as CSV.' },
+      { title: 'Shared routines', description: 'Export the routine of a machine to a file and import it on another computer.' },
+    ],
+  },
 ];
-
-const profileFeatures = [
-  { title: 'Printer profiles', status: 'Implemented', description: 'Printer profiles are the starting point for manufacturer-independent printer identity, setup notes, installed parts, and maintenance context.' },
-  { title: 'Fleet view', status: 'Implemented', description: 'Operators managing multiple printers can switch to a fleet view with status badges across all registered printers.' },
-  { title: 'Cost and forecast insights', status: 'Implemented', description: 'The dashboard and printer details surface recorded maintenance costs and simple forecasting to help anticipate upcoming work.' },
-  { title: 'Workshop context', status: 'Planned', description: 'Profiles may later capture usage notes, location, accessories, and other context that makes maintenance records easier to interpret.' },
-];
-
-const directionItems = [
-  { title: 'Local-first app data', status: 'Direction', description: 'NozzleNote is developed as a desktop app with maintenance records staying local by default.' },
-  { title: 'Curated Catalogs', status: 'Planned optional paid content', description: 'BMR Curated Catalogs are planned as optional, licensed content packs maintained by BMR for content quality and organization, not manufacturer approval or certification. Catalogs are grouped by manufacturer and printer series in-app; the licensing/purchasing flow is not live yet.' },
-  { title: 'Backup, restore, and reporting', status: 'Implemented', description: 'Local JSON backup and restore, CSV export, and printable per-printer maintenance reports are implemented and were validated during Closed Beta.' },
-  { title: 'Custom routine sharing', status: 'Implemented', description: 'User-authored maintenance routines can be exported to and imported from JSON files to share between printers or users.' },
-  { title: 'Conservative workflow', status: 'Product goal', description: 'The product direction favors clear records, careful labels, and human review over broad compatibility or automated diagnosis promises.' },
-];
-
-const featureScreenshotSections = [
-  {
-    title: 'Printer profiles',
-    note: 'Preview slots from an earlier Closed Beta build for local printer records. Fleet view is implemented but not yet pictured here.',
-    ids: ['printer-registry-preview', 'add-printer-modal-preview'],
-  },
-  {
-    title: 'Maintenance tasks',
-    note: 'Preview slots from an earlier Closed Beta build for task planning and intervals. Interface may change before wider public release.',
-    ids: ['maintenance-tasks-preview', 'add-task-modal-preview'],
-  },
-  {
-    title: 'Parts and inventory',
-    note: 'Preview slots from an earlier Closed Beta build for local spare-part records and low-stock review.',
-    ids: ['parts-inventory-low-stock-preview', 'parts-low-stock-detail-preview'],
-  },
-  {
-    title: 'Backup, restore, and reporting',
-    note: 'Preview slots from an earlier Closed Beta build for local JSON backup/export. Full backup restore, CSV export, and printable reports are now implemented; updated screenshots are coming soon.',
-    ids: ['backup-export-preview', 'backup-export-success-preview'],
-  },
-].map((section) => ({ ...section, screenshots: section.ids.map(getAppScreenshot) }));
-
-const roadmapOnlyItems = [
-  { title: 'Calibration tracking', status: 'Roadmap-only', description: 'Calibration notes and related history are future ideas, not current release commitments.' },
-  { title: 'Print-quality tracking', status: 'Roadmap-only', description: 'Print-quality observations may be explored later; no photo-based analysis, automated diagnostic conclusions, or automated fault findings are promised.' },
-  { title: 'Direct printer integrations', status: 'Roadmap-only', description: 'Optional read-only connectors may be evaluated in the future, but no live integration, cloud sync, mobile app, or account system exists.' },
+const no = [
+  'It does not control the printer, slice or manage a print queue.',
+  'It does not read hours from other brands yet. You can register them and type the hours.',
+  'It has no cloud, no phone app and no shared access from several computers.',
+  'It does not diagnose failures. It keeps the record you use to decide.',
 ];
 ---
 
-<BaseLayout
-  title="Features | NozzleNote by BMR"
-  description="Feature direction for NozzleNote by BMR, an independent desktop app in development for local-first 3D printer maintenance tracking."
->
+<BaseLayout title="Features | NozzleNote" description="What NozzleNote does: maintenance day, automatic hours for Bambu Lab printers, machine record, parts and backup. And what it does not do.">
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="features-title">
-      <p class="section-eyebrow">Feature overview</p>
-      <h1 id="features-title">Clear maintenance records, now in Open Beta.</h1>
-      <p>
-        NozzleNote by BMR is an independent desktop maintenance tracker, currently in Open Beta. This page separates implemented features from planned and roadmap-only ideas.
-      </p>
-      <div class="hero-actions" aria-label="Feature page links">
-        <a class="primary-link" href={withBase('/docs/')}>Read docs</a>
-        <a class="secondary-link" href={withBase('/roadmap/')}>View roadmap</a>
-        <a class="secondary-link" href={withBase('/pricing/')}>View pricing direction</a>
-      </div>
+      <h1 id="features-title">What NozzleNote does</h1>
+      <p>And, at the end, what it does not do.</p>
+      <div class="hero-actions"><a class="primary-link" href={withBase('/download/')}>Download for Windows</a></div>
     </section>
-
-    <section class="feature-section" aria-labelledby="core-title">
-      <div class="section-heading"><p class="section-eyebrow">Core maintenance tracking</p><h2 id="core-title">The planned foundation is a practical service history.</h2><p>Core features focus on records users can review and maintain themselves.</p></div>
-      <FeatureGrid items={coreFeatures} ariaLabel="Core maintenance tracking features" />
+    {groups.map((group) => (
+      <section class="feature-section" aria-labelledby={group.id}>
+        <div class="section-heading"><h2 id={group.id}>{group.title}</h2></div>
+        <FeatureGrid items={group.items} ariaLabel={group.title} />
+      </section>
+    ))}
+    <section class="content-panel" aria-labelledby="not-title">
+      <h2 id="not-title">What it does not do</h2>
+      <ul class="check-list">{no.map((item) => <li>{item}</li>)}</ul>
     </section>
-
-    <section class="feature-section" aria-labelledby="profiles-title">
-      <div class="section-heading"><p class="section-eyebrow">Printer profiles</p><h2 id="profiles-title">Each printer needs its own context.</h2><p>Profiles are planned to organize printer-specific history without implying manufacturer affiliation.</p></div>
-      <FeatureGrid items={profileFeatures} ariaLabel="Printer profile features" />
-    </section>
-
-    <section class="feature-section" aria-labelledby="direction-title">
-      <div class="section-heading"><p class="section-eyebrow">Product direction</p><h2 id="direction-title">Local-first records and optional future content.</h2><p>Future resources must remain clearly labeled until they are implemented and reviewed.</p></div>
-      <FeatureGrid items={directionItems} ariaLabel="Product direction items" />
-    </section>
-
-    <section class="feature-section" aria-labelledby="roadmap-only-title">
-      <div class="section-heading"><p class="section-eyebrow">Roadmap-only features</p><h2 id="roadmap-only-title">Exploration areas are not live features.</h2><p>These ideas may change, ship later, or never ship.</p></div>
-      <FeatureGrid items={roadmapOnlyItems} ariaLabel="Roadmap-only feature ideas" />
-    </section>
-
-    <section class="feature-section" aria-labelledby="feature-screenshots-title">
-      <div class="section-heading"><p class="section-eyebrow">Beta preview</p><h2 id="feature-screenshots-title">Feature screenshot slots by workflow.</h2><p>No login or cloud is required for the core maintenance workflow. App records are stored locally by default.</p></div>
-      {featureScreenshotSections.map((section) => (
-        <article class="content-panel">
-          <span class="status-pill">v0.2.0-beta.1 preview</span>
-          <h3>{section.title}</h3>
-          <p>{section.note}</p>
-          <div class="screenshot-card-grid screenshot-card-grid--two">
-            {section.screenshots.map((screenshot) => <AppScreenshotCard screenshot={screenshot} badge="Beta preview" compact />)}
-          </div>
-        </article>
-      ))}
-    </section>
-
-    <StatusNote title="Manufacturer independence" tone="accent">
-      <p>NozzleNote by BMR is independent and is not affiliated with, endorsed by, sponsored by, certified by, reviewed by, or officially connected to any 3D printer manufacturer.</p>
-    </StatusNote>
   </main>
 </BaseLayout>

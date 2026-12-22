@@ -1,27 +1,33 @@
 ---
 import DocsLayout from '../../components/docs/DocsLayout.astro';
+import { withBase } from '../../utils/paths';
 ---
 
 <DocsLayout
-  title="Troubleshooting — Planned | NozzleNote by BMR"
-  description="Troubleshooting documentation planning for NozzleNote by BMR."
-  eyebrow="Documentation preview"
-  heading="Troubleshooting documentation is planned."
-  intro="NozzleNote by BMR is in development, so this guide is an early documentation preview rather than final product instructions."
+  title="Troubleshooting | NozzleNote"
+  description="The problems we already know, and how to report a new one."
+  eyebrow="Docs"
+  heading="Troubleshooting"
+  intro="The problems we already know, and how to report a new one."
 >
-  <section class="docs-section" aria-labelledby="overview-title">
-    <h2 id="overview-title">Current direction</h2>
-    <ul class="plain-list">
-      <li>Future troubleshooting docs may cover app records, backups, imports, and release issues.</li>
-      <li>NozzleNote troubleshooting will not be printer repair, warranty, safety, or manufacturer service support.</li>
-      <li>Users should consult manufacturer documentation or qualified help for hardware and safety problems.</li>
-
-    </ul>
+  <section class="docs-section" aria-labelledby="s1">
+    <h2 id="s1">Windows blocks the installer</h2>
+    <p>The <a href={withBase('/download/')}>download page</a> explains the warning and how to check the file.</p>
   </section>
 
-  <section class="content-panel" aria-labelledby="status-title">
-    <span class="status-pill">Preview</span>
-    <h2 id="status-title">Not final release documentation.</h2>
-    <p>Public app screenshots, final workflows, a wider public download, paid plans, Curated Catalogs, account features, and support desk procedures are not available yet.</p>
+  <section class="docs-section" aria-labelledby="s2">
+    <h2 id="s2">The printer does not connect</h2>
+    <p>See <a href={withBase('/docs/printer-profiles/')}>printers and connection</a>.</p>
+  </section>
+
+  <section class="docs-section" aria-labelledby="s3">
+    <h2 id="s3">The hours do not match the printer</h2>
+    <p>The app only counts what it sees. Open the machine, choose “Fix hours” and copy the total from the printer screen. To avoid it, turn on “Open with Windows” in Settings.</p>
+  </section>
+
+  <section class="docs-section" aria-labelledby="s4">
+    <h2 id="s4">Report a problem</h2>
+    <p>Write to <a href="mailto:contact@nozzlenote.com">contact@nozzlenote.com</a> with the version of the app (in Settings), what you did, what you expected and what happened.</p>
+    <p>Never send the access code of a printer or a license key.</p>
   </section>
 </DocsLayout>

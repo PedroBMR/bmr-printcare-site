@@ -1,41 +1,14 @@
 ---
-import { withBase } from '../utils/paths';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import StatusNote from '../components/content/StatusNote.astro';
-
-const futureFields = [
-  'Email',
-  'App version',
-  'Windows version',
-  'Issue type',
-  'What happened',
-  'Steps to reproduce',
-  'Expected result',
-  'Actual result',
-  'Optional screenshot/log note, only if technically supported and reviewed',
-  'Consent to be contacted about the issue',
-];
+import { withBase } from '../utils/paths';
 ---
-<BaseLayout title="Beta Feedback Not Open Yet | NozzleNote by BMR" description="A structured public beta feedback form for NozzleNote by BMR is not open yet, even though Open Beta testing is underway. The page is prepared for future feedback communication.">
+
+<BaseLayout title="Feedback | NozzleNote" description="Tell us what is missing or wrong in NozzleNote.">
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="feedback-title">
-      <p class="section-eyebrow">Beta Feedback</p>
-      <h1 id="feedback-title">Beta Feedback — structured form not open yet</h1>
-      <p>NozzleNote is now in Open Beta, but a structured public feedback form is not open yet. No public beta feedback form is available today.</p>
-      <p>For now, visitors can join the Early Interest List or contact <a href="mailto:contact@nozzlenote.com">contact@nozzlenote.com</a> directly with Open Beta feedback.</p>
-      <div class="hero-actions" aria-label="Feedback actions">
-        <a class="primary-link" href={withBase('/early-interest/')}>Join the Early Interest List</a>
-        <a class="secondary-link" href="mailto:contact@nozzlenote.com">Contact NozzleNote by BMR</a>
-      </div>
-    </section>
-
-    <StatusNote title="Feedback collection status" tone="accent"><p>No live beta feedback form is open today. This page does not collect logs, screenshots, attachments, private maintenance records, license keys, account credentials, or form input for analytics.</p></StatusNote>
-
-    <section class="content-panel" aria-labelledby="future-feedback-title">
-      <span class="status-pill">Future structure only</span>
-      <h2 id="future-feedback-title">Future Beta Feedback form fields may include:</h2>
-      <p>This is a non-submitting outline only. A live form should be added only after a real endpoint and privacy/legal copy are reviewed.</p>
-      <ul class="check-list">{futureFields.map((field) => <li>{field}</li>)}</ul>
+      <h1 id="feedback-title">Tell us what is missing</h1>
+      <p>Write to <a href="mailto:contact@nozzlenote.com">contact@nozzlenote.com</a>. It helps to know how many printers you have and how you keep track of maintenance today.</p>
+      <p>Something is broken? See <a href={withBase('/support/')}>what to send</a>.</p>
     </section>
   </main>
 </BaseLayout>

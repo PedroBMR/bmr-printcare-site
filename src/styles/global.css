@@ -46,6 +46,7 @@ body {
 }
 
 body > div[id='main-content'] {
+  overflow-x: clip;
   position: relative;
   z-index: 1;
   flex: 1;

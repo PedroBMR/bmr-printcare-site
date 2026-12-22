@@ -1,45 +1,111 @@
 ---
-import FeatureHighlights from '../components/sections/FeatureHighlights.astro';
-import DisclaimerSection from '../components/sections/DisclaimerSection.astro';
-import HeroSection from '../components/sections/HeroSection.astro';
-import LocalFirstSection from '../components/sections/LocalFirstSection.astro';
-import ProblemSection from '../components/sections/ProblemSection.astro';
-import PrelaunchInterestSection from '../components/sections/PrelaunchInterestSection.astro';
-import ProductScopeSection from '../components/sections/ProductScopeSection.astro';
-import RoadmapCta from '../components/sections/RoadmapCta.astro';
-import SolutionSection from '../components/sections/SolutionSection.astro';
-import WorkflowPreview from '../components/sections/WorkflowPreview.astro';
-import AppScreenshotCard from '../components/content/AppScreenshotCard.astro';
-import { getAppScreenshot } from '../data/appScreenshots';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { screenshotFolder } from '../data/release';
+import { withBase } from '../utils/paths';
 
-const homeScreenshots = ['maintenance-tasks-preview', 'parts-inventory-low-stock-preview', 'printer-registry-preview', 'backup-export-preview'].map(getAppScreenshot);
+const shot = (name: string) => withBase(`${screenshotFolder}${name}.webp`);
 ---
 
 <BaseLayout
-  title="NozzleNote by BMR | Independent 3D Printer Maintenance Tracking"
-  description="NozzleNote by BMR is an independent desktop app for 3D printer maintenance records, now in Open Beta after completing internal Windows QA and invite-only Closed Beta."
+  title="NozzleNote | The logbook for your 3D printers"
+  description="Windows app that keeps the maintenance record of your 3D printers: what is due, which parts to take and what was replaced. Reads print hours from Bambu Lab printers. Free for up to 3 printers."
 >
-  <main class="home-page">
-    <HeroSection />
-    <ProblemSection />
-    <SolutionSection />
-    <ProductScopeSection />
-    <WorkflowPreview />
-    <FeatureHighlights />
-    <section class="feature-section" aria-labelledby="home-screenshots-title">
-      <div class="section-heading">
-        <p class="section-eyebrow">Open Beta</p>
-        <h2 id="home-screenshots-title">Selected preview slots from an earlier beta build.</h2>
-        <p>NozzleNote is now in Open Beta with a working signed installer and auto-update. A wider public download announcement is still being finalized. Screenshots below are from an earlier v0.2.0-beta.1 build and may change before wider release.</p>
+  <main class="home-page launch">
+    <section class="launch-hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Know what each of your printers needs next</h1>
+      <p class="launch-lead">
+        NozzleNote is a logbook for people who run several 3D printers. It shows what is due, which parts to take
+        and what was already replaced, machine by machine.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-link" href={withBase('/download/')}>Download for Windows</a>
+        <a class="secondary-link" href={withBase('/features/')}>See what it does</a>
       </div>
-      <div class="screenshot-card-grid">
-        {homeScreenshots.map((screenshot) => <AppScreenshotCard screenshot={screenshot} badge="v0.2.0-beta.1 preview" />)}
-      </div>
+      <p class="launch-note">Free for up to 3 printers. Windows 10 or later. No account.</p>
+      <img
+        class="launch-shot"
+        src={shot('shelf')}
+        width="1920"
+        height="1200"
+        alt="The shelf: seven printers with their hours, the services coming up, a red tag on the one with a problem, and the list for Saturday on the right."
+      />
     </section>
-    <LocalFirstSection />
-    <PrelaunchInterestSection />
-    <DisclaimerSection />
-    <RoadmapCta />
+
+    <section class="launch-row" aria-labelledby="hours-title">
+      <div>
+        <h2 id="hours-title">The hours add up on their own</h2>
+        <p>
+          Connect a Bambu Lab printer with the IP and the access code from its screen. While the app is open, even in the
+          tray, it adds up the print time and moves the services along.
+        </p>
+        <p>If it missed part of a print, the hours are marked as estimated, so you know when to check the printer.</p>
+        <p>Other brands work too: you type the hours.</p>
+      </div>
+      <img class="launch-shot" src={shot('machine')} width="1920" height="1200" loading="lazy" decoding="async" alt="One machine: a drawing with each service pointed at its part, the tape of hours and the services with their dates." />
+    </section>
+
+    <section class="launch-row launch-row--day" aria-labelledby="day-title">
+      <div>
+        <h2 id="day-title">One list for maintenance day</h2>
+        <p>
+          What is late and what is close to due, grouped by machine, with the parts to take and the ones you still have to
+          buy. Print it, do the work, tick what you did and save everything at once.
+        </p>
+      </div>
+      <img class="launch-shot" src={shot('day')} width="718" height="1096" loading="lazy" decoding="async" alt="The list for Saturday: eight services on four machines, with the parts to take and one part to buy." />
+    </section>
+
+    <section class="launch-row" aria-labelledby="history-title">
+      <div>
+        <h2 id="history-title">The record stays with the machine</h2>
+        <p>
+          Each service keeps its date, the hours of the printer, notes and the parts that were used. Print the report of a
+          machine when you sell it, ask for warranty or want to know what it has cost.
+        </p>
+      </div>
+      <img class="launch-shot" src={shot('history')} width="1920" height="1200" loading="lazy" decoding="async" alt="The history: services by month, with machine, hours and notes." />
+    </section>
+
+    <section class="launch-facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">Before you install</h2>
+      <dl>
+        <div><dt>Your data</dt><dd>Stays on your computer. There is no account and no cloud. You can export a backup and restore it.</dd></div>
+        <div><dt>Your printers</dt><dd>The app only reads them. It does not start, pause or change a print.</dd></div>
+        <div><dt>Automatic hours</dt><dd>Bambu Lab only, on the same network as the computer.</dd></div>
+        <div><dt>Languages</dt><dd>English, Português do Brasil, Español and Deutsch.</dd></div>
+        <div><dt>Price</dt><dd>Free for up to 3 printers, with every feature. For more, <a href={withBase('/pricing/')}>one payment from US$ 39</a>.</dd></div>
+      </dl>
+      <p class="launch-note">
+        NozzleNote is an independent product. It is not affiliated with, endorsed by or sponsored by Bambu Lab or any
+        other printer manufacturer.
+      </p>
+    </section>
   </main>
 </BaseLayout>
+
+<style>
+  .launch { gap: 0; }
+  .launch-hero, .launch-row, .launch-facts { width: min(100% - 2 * var(--space-page), 1200px); margin-inline: auto; }
+  .launch-hero { padding-top: clamp(3rem, 8vw, 6rem); }
+  .launch h1 { max-width: 18ch; margin: 0; font-size: clamp(2.25rem, 5.5vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+  .launch h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  .launch p { margin: 0 0 1rem; color: var(--color-text-muted); line-height: 1.6; text-wrap: pretty; }
+  .launch .launch-lead { max-width: 56ch; margin: 1.5rem 0 2rem; font-size: 1.125rem; }
+  .launch .launch-note { margin: 1rem 0 0; font-size: 0.875rem; }
+  .launch-shot { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: 12px; }
+  .launch-hero .launch-shot { margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .launch-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-top: clamp(4rem, 9vw, 7rem); }
+  .launch-row--day { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .launch-row--day .launch-shot { max-width: 24rem; justify-self: end; }
+  .launch-facts { padding-block: clamp(4rem, 9vw, 7rem); }
+  .launch-facts dl { margin: 1.5rem 0 0; border-top: 1px solid var(--color-border); }
+  .launch-facts dl > div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--color-border); }
+  .launch-facts dt { font-weight: 600; }
+  .launch-facts dd { margin: 0; color: var(--color-text-muted); line-height: 1.6; }
+  .launch-facts a { color: var(--color-accent); }
+  @media (max-width: 800px) {
+    .launch-row, .launch-row--day { grid-template-columns: minmax(0, 1fr); }
+    .launch-row--day .launch-shot { justify-self: start; }
+    .launch-facts dl > div { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

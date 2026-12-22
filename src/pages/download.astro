@@ -1,66 +1,45 @@
 ---
-import { withBase } from '../utils/paths';
-import ReleaseChecklist from '../components/content/ReleaseChecklist.astro';
-import StatusNote from '../components/content/StatusNote.astro';
-import AppScreenshotCard from '../components/content/AppScreenshotCard.astro';
-import { getAppScreenshot } from '../data/appScreenshots';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const backupScreenshot = getAppScreenshot('backup-export-preview');
-
-const futureDownloadFields = [
-  { title: 'Current beta version', status: 'Open Beta, not linked here yet', description: 'The current build is Open Beta (v0.3.0-open-beta series) with a signed installer and working auto-update. A reviewed public version value is not shown here yet.' },
-  { title: 'Windows installer download', status: 'Built, not linked here yet', description: 'A signed Windows installer is built and published for Open Beta testing. Final installer validation is in progress before a public link is added here.' },
-  { title: 'Release notes link', status: 'Planned', description: 'Reserved for public release notes once the current Open Beta build is validated for wider distribution.' },
-  { title: 'Known limitations link', status: 'Planned', description: 'Reserved for future beta limitations and safety notes.' },
-  { title: 'Backup recommendation', status: 'Planned', description: 'Future beta download guidance should remind users to export backups before updating or testing builds.' },
-  { title: 'Feedback link', status: 'Not public yet', description: 'Reserved for a real feedback endpoint. No public beta feedback form is open yet.' },
-  { title: 'Windows compatibility notes', status: 'Planned', description: 'Reserved for reviewed Windows compatibility details before a public installer link is offered.' },
-];
-
-const futureConfigFields = [
-  'PUBLIC_BETA_STATUS=preparing',
-  'PUBLIC_CURRENT_BETA_VERSION=',
-  'PUBLIC_WINDOWS_INSTALLER_URL=',
-  'PUBLIC_RELEASE_NOTES_URL=',
-  'PUBLIC_FEEDBACK_FORM_URL=',
-];
+import { downloadUrl } from '../data/release';
+import { withBase } from '../utils/paths';
 ---
-<BaseLayout title="Download Status | NozzleNote by BMR" description="NozzleNote by BMR is in Open Beta after completing internal Windows QA and invite-only Closed Beta. A signed installer exists, but a wider public download link is not published here yet.">
+
+<BaseLayout title="Download | NozzleNote" description="Download NozzleNote for Windows 10 or later. Free for up to 3 printers, no account.">
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="download-title">
-      <p class="section-eyebrow">Download status</p>
-      <h1 id="download-title">Open Beta is underway; a wider public download link isn't posted here yet.</h1>
-      <p>NozzleNote has completed internal Windows QA and invite-only Closed Beta and is now in Open Beta, with a signed Windows installer and working auto-update. Final installer validation is being finished before this page links directly to it.</p>
-      <p>This page is ready for a public beta download flow, but it does not publish a direct installer link today.</p>
-      <div class="hero-actions"><a class="primary-link" href={withBase('/early-interest/')}>Join the Early Interest List</a><a class="secondary-link" href={withBase('/beta/')}>Learn about the Beta Status</a><a class="secondary-link" href={withBase('/roadmap/')}>Follow the Roadmap</a></div>
-    </section>
-
-    <StatusNote title="Current status" tone="accent"><p>No public download link, checkout, paid catalog, account system, cloud sync, mobile app, public beta feedback form, or support entitlement is active on this page yet, even though a signed Open Beta installer exists.</p></StatusNote>
-
-    <section class="roadmap-section-group" aria-labelledby="future-download-title">
-      <div class="section-heading">
-        <p class="section-eyebrow">Future beta download flow</p>
-        <h2 id="future-download-title">Inactive placeholders for future download details.</h2>
-        <p>The fields below are placeholders for the public beta download flow. They are intentionally inactive while final Open Beta installer validation wraps up. Related readiness pages include <a href={withBase('/release-notes/')}>Release Notes</a>, <a href={withBase('/known-limitations/')}>Known Limitations</a>, and <a href={withBase('/feedback/')}>Feedback</a>.</p>
+      <h1 id="download-title">Download NozzleNote for Windows</h1>
+      <p>Free for up to 3 printers, with every feature. Windows 10 or later, 64-bit. No account.</p>
+      <div class="hero-actions">
+        <a class="primary-link" href={downloadUrl}>Download the installer</a>
+        <a class="secondary-link" href={withBase('/release-notes/')}>What is in this version</a>
       </div>
-      <ReleaseChecklist items={futureDownloadFields} ariaLabel="Future beta download placeholders" />
+      <p>The file is on GitHub. Take the one ending in <code>-setup.exe</code>.</p>
     </section>
 
-    <section class="content-panel" aria-labelledby="backup-preview-title">
-      <span class="status-pill">Beta safety preview</span>
-      <h2 id="backup-preview-title">Backup/export guidance before any public installer.</h2>
-      <p>No public installer link is posted yet. This screenshot is from an earlier Closed Beta build and does not indicate wider public download availability. Backup restore, CSV export, and printable reports are implemented in the current Open Beta build.</p>
-      <AppScreenshotCard screenshot={backupScreenshot} badge="Beta preview" />
+    <section class="content-panel" aria-labelledby="warning-title">
+      <h2 id="warning-title">Windows may show a warning</h2>
+      <p>
+        Windows warns about programs that few people have downloaded yet, and NozzleNote is new. If you see “Windows protected
+        your PC”, check that the file came from <strong>github.com/PedroBMR/nozzlenote-releases</strong>, then choose
+        “More info” and “Run anyway”.
+      </p>
+      <p>To check the file itself, compare its SHA-256 with <code>SHA256SUMS.txt</code> on the same page. In PowerShell:</p>
+      <p><code>Get-FileHash .\NozzleNote-1.0.0-setup.exe</code></p>
     </section>
 
-    <section class="content-panel" aria-labelledby="future-config-title">
-      <span class="status-pill">Documentation only</span>
-      <h2 id="future-config-title">Suggested future environment fields</h2>
-      <p>These field names are documented for future implementation only. The current page safely renders without these values and does not create a clickable installer.</p>
-      <ul class="code-list">{futureConfigFields.map((field) => <li><code>{field}</code></li>)}</ul>
+    <section class="content-panel" aria-labelledby="first-title">
+      <h2 id="first-title">The first ten minutes</h2>
+      <ol>
+        <li>Add a printer. For Bambu Lab, the app can find it on your network.</li>
+        <li>Type the IP and the access code shown on the printer screen, and the total hours it shows.</li>
+        <li>Import the free catalog of your model, or add your own services.</li>
+        <li>Turn on “Open with Windows” in Settings, so the hours keep adding up.</li>
+      </ol>
     </section>
 
-    <section class="content-panel"><span class="status-pill">Safety and data note</span><h2>Users remain responsible for printer maintenance decisions.</h2><p>NozzleNote is being designed for recordkeeping and planning. It is not a safety system, repair service, warranty channel, or manufacturer service portal. App maintenance records are planned to stay local by default.</p></section>
+    <section class="content-panel" aria-labelledby="update-title">
+      <h2 id="update-title">Updates and removal</h2>
+      <p>The app looks for updates when you ask for it in Settings, or when you open the catalogs. Uninstalling removes the app and leaves your data on the computer. Export a backup before changing computers.</p>
+    </section>
   </main>
 </BaseLayout>

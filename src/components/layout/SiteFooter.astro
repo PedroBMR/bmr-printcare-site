@@ -3,24 +3,18 @@ import { officialSocialLinks } from '../../data/socialLinks';
 import { withBase } from '../../utils/paths';
 
 const primaryLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about/' },
   { label: 'Features', href: '/features/' },
-  { label: 'Beta Status', href: '/beta/' },
-  { label: 'Docs', href: '/docs/' },
-  { label: 'Pricing direction', href: '/pricing/' },
-  { label: 'Support', href: '/support/' },
+  { label: 'Price', href: '/pricing/' },
+  { label: 'Download', href: '/download/' },
+  { label: 'Release notes', href: '/release-notes/' },
+  { label: 'Known limitations', href: '/known-limitations/' },
 ];
 
 const planningLinks = [
-  { label: 'Catalog planning', href: '/catalogs/' },
-  { label: 'Roadmap', href: '/roadmap/' },
-  { label: 'Early Interest List', href: '/early-interest/' },
-  { label: 'Release preparation', href: '/download/' },
-  { label: 'Release Notes', href: '/release-notes/' },
-  { label: 'Known Limitations', href: '/known-limitations/' },
-  { label: 'Feedback', href: '/feedback/' },
-  { label: 'Early Supporters concept', href: '/early-supporters/' },
+  { label: 'Docs', href: '/docs/' },
+  { label: 'Support', href: '/support/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Email list', href: '/early-interest/' },
 ];
 
 const legalLinks = [
@@ -38,15 +32,15 @@ const currentYear = 2026;
   <div class="footer-shell">
     <section class="footer-brand" aria-labelledby="footer-brand-title">
       <p class="section-eyebrow">NozzleNote by BMR</p>
-      <h2 id="footer-brand-title">Independent desktop maintenance tracking for 3D printer care.</h2>
+      <h2 id="footer-brand-title">The logbook for your 3D printers</h2>
       <p>
-        NozzleNote by BMR has completed internal Windows QA and invite-only Closed Beta and is now in Open Beta. A wider public download, paid plans, Curated Catalogs, account features, and app support are not live yet.
+        Windows app. Free for up to 3 printers.
       </p>
     </section>
 
     <div class="footer-links" aria-label="Footer navigation">
       <div>
-        <h3>Start here</h3>
+        <h3>App</h3>
         <ul>
           {primaryLinks.map((link) => (
             <li><a href={withBase(link.href)}>{link.label}</a></li>
@@ -55,7 +49,7 @@ const currentYear = 2026;
       </div>
 
       <div>
-        <h3>Planning status</h3>
+        <h3>Help</h3>
         <ul>
           {planningLinks.map((link) => (
             <li><a href={withBase(link.href)}>{link.label}</a></li>

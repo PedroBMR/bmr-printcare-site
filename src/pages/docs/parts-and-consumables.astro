@@ -3,25 +3,24 @@ import DocsLayout from '../../components/docs/DocsLayout.astro';
 ---
 
 <DocsLayout
-  title="Parts and Consumables — Preview | NozzleNote by BMR"
-  description="Parts and consumables documentation preview for NozzleNote by BMR."
-  eyebrow="Documentation preview"
-  heading="Parts and consumables preview."
-  intro="NozzleNote by BMR is in development, so this guide is an early documentation preview rather than final product instructions."
+  title="Parts and consumables | NozzleNote"
+  description="Know which part is missing before maintenance day."
+  eyebrow="Docs"
+  heading="Parts and consumables"
+  intro="Know which part is missing before maintenance day."
 >
-  <section class="docs-section" aria-labelledby="overview-title">
-    <h2 id="overview-title">Current direction</h2>
-    <ul class="plain-list">
-      <li>Parts records may include nozzles, build surfaces, filters, lubricant, replacement parts, vendors, and notes.</li>
-      <li>Catalog content is planned as optional and is not available yet.</li>
-      <li>Compatibility should be narrow and model-specific once coverage is defined.</li>
-
-    </ul>
+  <section class="docs-section" aria-labelledby="s1">
+    <h2 id="s1">Register a part</h2>
+    <p>Give it a name, a category, how many you have, and the minimum you want to keep. The unit cost is optional and is used to add up the cost of each machine.</p>
   </section>
 
-  <section class="content-panel" aria-labelledby="status-title">
-    <span class="status-pill">Preview</span>
-    <h2 id="status-title">Not final release documentation.</h2>
-    <p>Public app screenshots, final workflows, a wider public download, paid plans, Curated Catalogs, account features, and support desk procedures are not available yet.</p>
+  <section class="docs-section" aria-labelledby="s2">
+    <h2 id="s2">Link it to a service</h2>
+    <p>A service can say which parts it uses and how many. When you log the service, the parts leave the stock.</p>
+  </section>
+
+  <section class="docs-section" aria-labelledby="s3">
+    <h2 id="s3">What is missing</h2>
+    <p>A part below the minimum is marked in the drawers at the bottom of the shelf. If maintenance day needs more than you have, the list says what to buy.</p>
   </section>
 </DocsLayout>

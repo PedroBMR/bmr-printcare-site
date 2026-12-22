@@ -1,51 +1,28 @@
 ---
-import { withBase } from '../utils/paths';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ReleaseChecklist from '../components/content/ReleaseChecklist.astro';
-import StatusNote from '../components/content/StatusNote.astro';
-
-const futureReleaseExamples = [
-  { title: 'v0.2.0-beta.1 — Closed Beta / Pre-release', status: 'Completed stage', description: 'Placeholder format only. A real public entry would include release type, date, what changed, known issues, backup guidance, and a download availability note.' },
-  { title: 'v0.3.0-open-beta.x — Open Beta', status: 'In progress internally', description: 'Open Beta builds exist with a signed installer and working auto-update, but detailed public release notes for this series are not published on this page yet.' },
-];
-
-const futureEntryFields = [
-  'Release type',
-  'Date, only when real',
-  'What changed',
-  'Known issues documented from the real release',
-  'Before updating / backup recommendation',
-  'Download availability note without unreviewed installer links',
-];
+import { downloadUrl } from '../data/release';
+import { withBase } from '../utils/paths';
 ---
-<BaseLayout title="Release Notes Prepared for Future Beta Builds | NozzleNote by BMR" description="NozzleNote is in Open Beta, but detailed public release notes for the current build series are not published on this page yet.">
+
+<BaseLayout title="Release notes | NozzleNote" description="What each version of NozzleNote brought.">
   <main class="page-shell feature-page">
     <section class="page-hero" aria-labelledby="release-notes-title">
-      <p class="section-eyebrow">Release Notes</p>
-      <h1 id="release-notes-title">Public release notes are being prepared for the current Open Beta build.</h1>
-      <p>NozzleNote is in Open Beta with working builds and auto-update, but detailed public release notes are not published on this page yet.</p>
-      <p><strong>Entries listed here will appear only when reviewed for public release. Do not treat placeholder examples as published release notes.</strong></p>
-      <div class="hero-actions" aria-label="Release notes actions">
-        <a class="primary-link" href={withBase('/early-interest/')}>Join the Early Interest List</a>
-        <a class="secondary-link" href={withBase('/beta/')}>View Beta Status</a>
-      </div>
+      <h1 id="release-notes-title">Release notes</h1>
     </section>
-
-    <StatusNote title="Current release-note status" tone="accent"><p>Open Beta builds exist and are signed/validated internally, but a public download link and detailed public release notes are not published on this page yet.</p></StatusNote>
-
-    <section class="roadmap-section-group" aria-labelledby="future-release-examples-title">
-      <div class="section-heading">
-        <p class="section-eyebrow">Future structure examples</p>
-        <h2 id="future-release-examples-title">Placeholder entries for future release-note formatting.</h2>
-        <p>These examples show how real notes may be organized later. They are intentionally undated and do not include download links.</p>
-      </div>
-      <ReleaseChecklist items={futureReleaseExamples} ariaLabel="Future release note structure examples" />
-    </section>
-
-    <section class="content-panel" aria-labelledby="future-fields-title">
-      <span class="status-pill">Future fields</span>
-      <h2 id="future-fields-title">Each real future release note should support these details.</h2>
-      <ul class="check-list">{futureEntryFields.map((field) => <li>{field}</li>)}</ul>
+    <section class="content-panel" aria-labelledby="v1">
+      <h2 id="v1">1.0</h2>
+      <p>First stable version.</p>
+      <ul class="check-list">
+        <li>The shelf with all machines, and the list for maintenance day</li>
+        <li>Print hours read from Bambu Lab printers on your network</li>
+        <li>Guided checkup for P1P and P1S</li>
+        <li>Machine record with a report to print</li>
+        <li>Parts linked to the services that use them</li>
+        <li>Backup, restore and a daily copy on the computer</li>
+        <li>English, Português do Brasil, Español and Deutsch</li>
+      </ul>
+      <p>If you tested the beta: export a backup, then update from Settings. Your data stays.</p>
+      <p><a href={downloadUrl}>Download</a> · <a href={withBase('/known-limitations/')}>Known limitations</a></p>
     </section>
   </main>
 </BaseLayout>
